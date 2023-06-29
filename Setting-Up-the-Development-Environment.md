@@ -49,12 +49,12 @@ pre-commit run --all-files
 #### 4.1) In Visual Studio Code
 - Make sure you have installed the extension mentioned [above](#system-requirements).
 - Open VS Code go to the menu **File -> Open Folder** and select your local `khiops` folder
-- At the bottom bar you can select a debug or release preset (ex: _Windows MSVC Debug_) and then click on the "⚙ Build" button nearby. 
+- At the bottom bar you can select a debug or release preset (ex: _Windows MSVC Release_) and then click on the "⚙ Build" button nearby. 
 
 #### 4.2) In Visual Studio 2022
 - Open Visual Studio and select **Open Local Folder** and select your local `khiops` folder
   - This may take a few minutes to finish, you can see the current status by selecting the `CMake` output in the output sub-window.
-- At the top bar you can select a debug or release preset (ex: _Windows MSVC Debug_) and select the menu **Build -> Build All"
+- At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All"
 #### 4.3) From the command line
 - Go to the `khiops` folder
 - For a given preset (ex: `windows-msvc-release`) execute
