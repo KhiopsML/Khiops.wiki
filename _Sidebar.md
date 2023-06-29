@@ -1,1 +1,1 @@
-[Setting Up the Development Environment](wiki/Setting-Up-the-Development-Environment)
+[[Setting Up the Development Environment|Setting-Up-the-Development-Environment]]
