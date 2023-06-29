@@ -32,6 +32,8 @@ Open a terminal and execute
 ```bash
 git clone git@github.com:KhiopsML/khiops.git
 ```
+
+**Note:** If you have problems with a proxy (`Connection timeout` or `Connection refused`) configure to connect [SSH over HTTPS](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 ### 3) Install pre-commit in the repository
 ```bash
 # Install the pre-commit Python package
