@@ -17,7 +17,6 @@ The following schema shows the idea of the structure
                          \            
  unmerged-fix             *--*--*
                           (work in progress)
-
 ```
 # Typical workflow on Github
 _Note that this is a typical workflow, some steps may vary, skipped or done in another way_
@@ -32,3 +31,12 @@ _Note that this is a typical workflow, some steps may vary, skipped or done in a
 - Discuss possible changes and fixes, then push them
   - The discuss/fix/push cycle may be repeated many times
 - Once the discussion is resolved the reviewer approves the PR and you merge the changes into `dev`
+
+## Variations
+- The branch may be created beforehand and then associated to an issue
+- Many issues may be closed with one MR
+  - This is to encourage opportunistic fixes
+
+# Commit Guidelines
+
+
