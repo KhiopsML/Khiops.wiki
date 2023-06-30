@@ -22,19 +22,24 @@
 
 ### 1) Configure an authentication method for Github
 
-1.1) Option 1: SSH
-First create and configure a public-private key pair
+#### Option 1: SSH
+- Create and configure a public-private key pair
 ```bash
 # Use Git Bash in windows
 ssh-keygen -t ed25519 -C "your@email.com"
 ```
-Copy the contents of the file containing the public key: `~/.ssh/id_ed25519.pub`. Then, in GitHub, click your icon and go to **Settings**. There go to the **SSH and GPG** section and click on **New SSH key**. Then copy the contents of your public key in the input text.
+- Copy the contents of the file containing the public key: `~/.ssh/id_ed25519.pub`
+- In GitHub, click your icon and go to **Settings**. There go to the **SSH and GPG** section and click on **New SSH key**
+- Then copy the contents of your public key in the input text.
 
 
 **Note:** If you have problems with a proxy (`Connection timeout` or `Connection refused`) configure to connect [SSH over HTTPS](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 
-1.2) Option 2: HTTPS
+#### Option 2: HTTPS
+- Create an access token
+  - Click on your icon, then **Settings**, then **Developer Settings**, then **Personal Access Tokens** and finally **Fine-grained Tokens**
 
+_TODO_
 
 ### 2) Clone the repository
 Open a terminal and execute
