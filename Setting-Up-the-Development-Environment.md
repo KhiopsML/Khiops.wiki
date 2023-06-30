@@ -46,6 +46,7 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+**Anaconda + Windows Note:** You must add the `Scripts` directory of your Anaconda installation to the `PATH`. That way pre-commit will be available in any shell. 
 
 ### 4) Compile
 #### 4.1) In Visual Studio Code
