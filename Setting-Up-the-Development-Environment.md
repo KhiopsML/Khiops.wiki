@@ -8,7 +8,7 @@
 
 - A Java 8 development kit (JDK)
   - [Oracle](https://www.oracle.com/fr/java/technologies/downloads)
-  - [Eclipse Temurin (Open JDK)](https://adoptium.net/temurin/releases/)
+  - [Eclipse Temurin (OpenJDK)](https://adoptium.net/temurin/releases/)
 - A MPI Development Kit:
   - Windows: [MSMPI SDK](https://winstall.app/apps/Microsoft.msmpisdk)
   - Linux and MacOs: [MPICH](https://www.mpich.org/)
