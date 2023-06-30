@@ -45,6 +45,7 @@ _TODO_
 Open a terminal and execute
 ```bash
 git clone git@github.com:KhiopsML/khiops.git
+cd khiops
 ```
 
 ### 3) Install pre-commit in the repository
@@ -54,7 +55,6 @@ pip install pre-commit
 
 # This installs the hooks on the repo and runs them on all files
 # It may take a bit of time the first time
-cd khiops
 pre-commit install
 pre-commit run --all-files
 ```
