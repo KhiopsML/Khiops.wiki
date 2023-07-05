@@ -20,6 +20,12 @@
 
 ## Quick Setup
 
+### 0) Configure Git for portable line endings (Windows only)
+In windows make sure you have enabled `core.autocrlf`
+```bash
+git config --global core.autocrlf true
+```
+
 ### 1) Configure an authentication method for Github
 
 #### Option 1: SSH
