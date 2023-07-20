@@ -41,5 +41,6 @@ _Note that this is a typical workflow, some steps may vary, skipped or done in a
   - This is to encourage opportunistic fixes
 
 # Commit Guidelines
+Commits should be as atomic as possible
 
 
