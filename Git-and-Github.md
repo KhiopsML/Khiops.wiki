@@ -2,12 +2,15 @@
 
 The branch structure of our project follows a simple structure:
 - the `main` contains only the versions for the official releases
+  - All commits in `main` are tagged with the version of the release
+  - _hotfix_ branches may be created from the commits of `main` in the rare case that old major versions need maintainance 
 - the `dev` branch is the contains the most up to date version of the sources
 - many short lived feature/fix branches that branch (merge) from (to) `dev`
 
 The following schema shows the idea of the structure
 ```
-
+ v10.1-hotfix       *  
+                   /    
                 v10.1     v10.2
  main          --*---------*
                 /         /
