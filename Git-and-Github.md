@@ -9,17 +9,17 @@ The branch structure of our project follows a simple structure:
 
 The following schema shows the idea of the structure
 ```
- v10.1-hotfix       *  
-                   /    
-                v10.1     v10.2
- main          --*---------*
-                /         /
+         
+ unmerged-fix              *--*--* (work in progress)
+                          /  
+ merged-feat     *--*--*  |
+                /       \/
  dev           *---------*
-                \       /|
- merged-feat     *--*--* |
-                         \            
- unmerged-fix             *--*--*
-                          (work in progress)
+                \ v10.1   \ v10.2
+ main          --*---------*
+                  \
+v10.1-hotfix       *
+
 ```
 # Typical workflow on Github
 _Note that this is a typical workflow, some steps may vary, skipped or done in another way_
