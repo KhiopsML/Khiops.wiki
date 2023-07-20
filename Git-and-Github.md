@@ -10,9 +10,9 @@ The branch structure of our project follows a simple structure:
 The following schema shows the idea of the structure
 ```
          
- unmerged-fix              *--*--* (work in progress)
-                          /  
- merged-feat     *--*--*  |
+ unmerged-fix               *--*--* (work in progress)
+                           /  
+ merged-feat     *--*--*  /
                 /       \/
  dev           *---------*
                 \ v10.1   \ v10.2
