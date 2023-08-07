@@ -1,3 +1,9 @@
+- private vs protected
+- paragraph comments
+- constructeur vide
+- inheritance multiple
+- programmation par contrat
+
 # Khiops C++ Guidelines
 
 1. [Preface](#preface)
@@ -14,26 +20,23 @@ Khiops code is written in an Hungarian-ish coding style.
 
 Common prefixes:
   * `n` for `int` type
-  * `l` for `long` type and `LongObject` class
+  * `l` for `longint` type and `LongObject` class
   * `b` for `boolean` type
   * `d` for `double` type and `DoubleObject` class
-  * `f` for `float` type and `FloatObject` class
   * `i` for `IntObject` class
   * `o` for `Object` class
-  * `s` for `ALString` and `string` types and `char*` class
+  * `s` for `ALString` and `char*` class
   * `li` for `LoadIndex` class
   * `cv` for `CharVector` class
   * `sv` for `StringVector` class
   * `iv` for `IntVector` class
   * `lv` for `LongVector` class
   * `dv` for `DoubleVector` class
-  * `ov` for `ObjectVector` class
   * `od` for `ObjectDictionary` class
-  * `liv` for `LoadIndexVector` class
   * `nkd` for `NumericKeyDictionary` class
 
 #### Exceptions
-You can name `int` and `long` with single letter names such as `i`, `j` and `k` when they are indices.
+You can name `int` with single letter names such as `i`, `j` and `k` when they are indices.
 
 ### Method and Function Names
 **Do** start method and function names with upper case letters
@@ -176,7 +179,7 @@ allowed**. All the basic and utility classes are implemented in the `Norm` libra
 
 ### C++ std library
 Not allowed in most cases. Exceptions:
-- `string` class
+- `string` class **NOT ALLOWED**
   - However **prefer** `Norm`'s string class `ALString` to `string` and `char*`.
 - `fstream` classes and its related `cout` and `cin` built-in streams.
 
