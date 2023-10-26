@@ -1,6 +1,6 @@
 This space is reserved for potential issues until we have defined our process.
 
-### NSIS Upgrade
+### NSIS in User Mode
 - Objective: Have a installation in "User Land" that requires no admin rights
 - Just changing `RequestExecutionLevel` to `user` doesn't work:
   - What about the sub-installers? Java, MPI (=> admin rights)
