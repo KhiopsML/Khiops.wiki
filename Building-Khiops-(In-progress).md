@@ -31,17 +31,17 @@ cmake --build --preset macos-clang-release
 
 
 ## Custom Options
-If want to use your own settings, other than standard ones (ex. CMAKE_CXX_COMPILER, `-G`), there are 4 custom options in form of flags `-D`:
-- `MPI` (default "ON")
+If want to use your own settings, other than standard ones (ex. `CMAKE_CXX_COMPILER`, `-G`), we provide the following custom options in form of flags `-D`:
+- `MPI` (default `ON`)
   - Whether to build with MPI support
-- `TESTING` (default "OFF")
+- `TESTING` (default `OFF`)
   - Whether to build and run the unit tests with googletest
-- `BUILD_LEX_YACC` (default "OFF")
+- `BUILD_LEX_YACC` (default `OFF`)
   - Whether to rebuild the JSON and Khiops Dictionary parsers
   - Requires a Lex/Yacc installation (ex. Flex/Bison)
-- `BUILD_JARS` (default "ON")
-  - Whether to build the JARs implementing the Khiops NoCode GUI
-- `C11` (default "ON")
+- `BUILD_JARS` (default `ON`)
+  - Whether to build the JARs implementing the Khiops Desktop GUI
+- `C11` (default `ON`)
   - Whether to use the C++11 standard.
 
 The presets mentioned above take the default values of these options.
