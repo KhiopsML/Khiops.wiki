@@ -2,41 +2,48 @@ The following checklists describe the manual tests for the Khiops packages to ex
 Each step has variants specified as sub-bullets. 
 
 The result of each step should be report as
+- OK
+- Ok with warning:
+  - It works but there is a strange behavior or popup 
+    - We should think of a warning to put in the installation guide or troubleshooting section
 - KO
   - Give the maximum context information to the developers to reproduce the problem
-- Ok with warning
-  - Strange behavior or popup 
-  - Think of a warning for the troubleshooting in the web's installation guide
-- OK
+
 
 Windows
 =======
-These checklist below should be perfomed on:
-- Windows 10, Windows 11
-- Personal machines and Orange machine configurations
+The checklist below should be performed on the following system combinations:
+
+Versions:
+- Windows 10
+- Windows 11
+
+Machine Types:
+- Personal/Home Machine
+- Orange IT's machines
 
 Checklist
 ---------
 - Check that the download link in https://khiops.org works correctly
-  - With Chrome
-  - With Edge
-  - With Firefox
+  - with Chrome
+  - with Edge
+  - with Firefox
 - Execute the installer
   - by right clicking the installer and selecting "Execute as administrator" 
   - by double clicking the installer exe (not equivalent when done with a normal user)
-    - Check that it is signed by Orange and not "Unknown Publisher"/"Editeur Inconnu"
+    - check that it is signed by Orange and not "Unknown Publisher"/"Editeur Inconnu"
 - Select the installation directory
-  - The default `C:\Program Files\khiops`
-  - One within the user home directory (ex: `C:\Users\<USERNAME>\khiops`)
-  - Another directory (ex: `C:\Temp\khiops`, `C:\Applications\khiops`)
+  - the default `C:\Program Files\khiops`
+  - one within the user home directory (ex: `C:\Users\<USERNAME>\khiops`)
+  - another directory (ex: `C:\Temp\khiops`, `C:\Applications\khiops`)
 - Launch the Khiops applications
   - From the start menu
   - From the desktop icon 
   - From the shortcut of the installation directory
-- Checks
-  - "Open Dictionary File..." opens in `C:\Users\Public\khiops_data\samples`
-  - Analyse `Adult` dataset
-  - Open the resulting `AllReports.khj` with the Visualization app
+- Check in the application:
+  - That the menu "Open Dictionary File..." opens in `C:\Users\Public\khiops_data\samples`
+  - That `Adult` supervised analysis works fine
+  - That the resulting `AllReports.khj` work fine with the Khiops Visualization
 - Uninstall the application
   - From the start menu
   - From the "Apps & Features"/"Applications et Fonctionnalités" pane in the settings
@@ -45,11 +52,25 @@ Checklist
   - The `C:\Users\Public\khiops_data\samples` directory
 - Install/Reinstall
   - Uninstall everything if necessary
-  - Install once with wathever method
+  - Install once with whatever method
   - Install again
-    - In the same directory
-    - In another directory
+    - in the same directory
+    - in another directory
   - Check that:
-    - A popup saying that "Khiops is already install" appears and accept. 
-    - Check that when installing another directory the old was removed.
-    
+    - a popup saying that "Khiops is already installed" appears and accept. 
+    - when installing another directory the old was removed.
+
+Linux
+=====
+
+The checklist below should be performed on the following system combinations:
+
+OS:
+- Ubuntu 20.04
+- Ubuntu 22.04
+- Rocky Linux 8
+- Rocky Linux 9
+
+Checklist
+---------
+TBD
