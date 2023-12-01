@@ -50,6 +50,7 @@ Checklist
 - Check that the files were removed
   - The installation dir
   - The `C:\Users\Public\khiops_data\samples` directory
+    - But that any user generated files in the above `Adult` analysis have not been removed
 - Install/Reinstall
   - Uninstall everything if necessary
   - Install once with whatever method
