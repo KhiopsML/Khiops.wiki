@@ -11,6 +11,12 @@ The result of each step should be report as
 
 Windows
 =======
+These checklist below should be perfomed on:
+- Windows 10, Windows 11
+- Personal machines and Orange machine configurations
+
+Checklist
+---------
 - Check that the download link in https://khiops.org works correctly
   - With Chrome
   - With Edge
@@ -30,10 +36,20 @@ Windows
 - Checks
   - "Open Dictionary File..." opens in `C:\Users\Public\khiops_data\samples`
   - Analyse `Adult` dataset
-  - Open the resulting `AllReports.khj` with the visualization app
+  - Open the resulting `AllReports.khj` with the Visualization app
 - Uninstall the application
   - From the start menu
-  - From the "Apps & Features" pane in the settings
+  - From the "Apps & Features"/"Applications et Fonctionnalités" pane in the settings
 - Check that the files were removed
   - The installation dir
-  - The `C:\Users\Public\khiops_data` directory
+  - The `C:\Users\Public\khiops_data\samples` directory
+- Install/Reinstall
+  - Uninstall everything if necessary
+  - Install once with wathever method
+  - Install again
+    - In the same directory
+    - In another directory
+  - Check that:
+    - A popup saying that "Khiops is already install" appears and accept. 
+    - Check that when installing another directory the old was removed.
+    
