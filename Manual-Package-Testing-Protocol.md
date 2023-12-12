@@ -74,4 +74,15 @@ OS:
 
 Checklist
 ---------
-TBD
+- Install with the proper method in each OS
+- Launch the Khiops applications
+  - From the start menu
+  - From the desktop icon (?)
+- Check in the application:
+  - That the menu "Open Dictionary File..." opens in `/usr/bin` (?)
+  - That `Adult` supervised analysis works fine
+  - That the resulting `AllReports.khj` work fine with the Khiops Visualization
+- Uninstall the application
+- Check that the files were removed
+  - `MODL*` `khiops` and `khiops-env` `khiops-coclustering` from `/usr/bin`
+  - `norm.jar`, `khiops.jar` from TBD
