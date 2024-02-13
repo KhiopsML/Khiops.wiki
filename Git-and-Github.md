@@ -43,4 +43,13 @@ _Note that this is a typical workflow, some steps may vary, skipped or done in a
 # Commit Guidelines
 Commits should be as atomic as possible
 
+# Useful alias
+The following git alias shows the commit log as a DAG in choronolical order
+```bash
+# Configure once
+git config --global alias.lol log --graph --decorate --pretty=oneline --abbrev-commit --all --author-date-order
+
+# To execute the alias
+git lol
+```
 
