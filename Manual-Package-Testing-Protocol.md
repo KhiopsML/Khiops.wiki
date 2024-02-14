@@ -41,6 +41,9 @@ Checklist
   - From the desktop icon 
   - From the shortcut of the installation directory
 - Check the version and year date (ex: 2024) of the tool and in the documentation
+  - From the application menu `Help/About Khiops...`
+  - In the text documents available in the installation directory: `LICENSE.txt`, `README.txt`, `WHATSNEW.txt`
+  - In the pdf documents available in `doc` sub-directory of the installation directory: guides and tutorial
 - Check in the application:
   - That the menu "Open Dictionary File..." opens in `C:\Users\Public\khiops_data\samples`
   - That `Adult` supervised analysis works fine
