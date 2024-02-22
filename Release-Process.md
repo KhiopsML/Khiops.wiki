@@ -45,4 +45,5 @@ The versioning scheme for Khiops has the following format `MAJOR.MINOR.PATCH{-PR
   - `rc` is a Release Candidate : a candidate for a release. If we find no major bugs it may become a definitive release.
 
 # Tags
-You must prefix tag for a version with a `v` (ex. `v10.2.1-b1`). Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
+Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
+Currently, they trigger the creation of an entry in the "Releases" section of the GitHub repository. This entry contain all linux and windows packages. If some of them do not pass the end-to-end tests they should be removed from a final release.
