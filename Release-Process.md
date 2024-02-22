@@ -2,7 +2,7 @@ _In progress_
 # Release Checklist Template
 
 _You may copy this release checklist in a release issue add ad-hoc tasks for a specific release._
-```md
+
 - [ ] Check that all CI tests pass on the `dev` branch
 - [ ] Create in the `dev` branch a pre-release tag (alpha, beta or release candidate, see [Versioning][versioning]) 
   - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
@@ -29,10 +29,10 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 [pack-nsis]: https://github.com/KhiopsML/khiops/actions/workflows/pack-nsis.yml
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
-[win-install-assets]: https://github.com/khiopsml/khiops-windows-install-assets
+[win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
 [pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
 [versioning]: https://github.com/KhiopsML/khiops/wiki/Release-Process#versioning
-```
+
 
 # Versioning
 The versioning scheme for Khiops has the following format `MAJOR.MINOR.PATCH{-PRE_RELEASE}` where
