@@ -3,7 +3,7 @@ _In progress_
 
 _You may copy this release checklist in a release issue add ad-hoc tasks for a specific release._
 
-- [ ] Check that all CI tests pass on the `dev` branch
+- [ ] Update the `README.txt` and `WHATSNEW.txt`
 - [ ] Create in the `dev` branch a pre-release tag (alpha, beta or release candidate, see [Versioning][versioning]) 
   - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
 - [ ] Execute the end-to-end tests (aka. LearningTest) in all supported environments
@@ -44,6 +44,6 @@ The versioning scheme for Khiops has the following format `MAJOR.MINOR.PATCH{-PR
   - `b` is a Beta release : A wider release for public testing.
   - `rc` is a Release Candidate : a candidate for a release. If we find no major bugs it may become a definitive release.
 
-# Tags
+## Git Tags
 Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
 Currently, they trigger the creation of an entry in the "Releases" section of the GitHub repository. This entry contain all linux and windows packages. If some of them do not pass the end-to-end tests they should be removed from a final release.
