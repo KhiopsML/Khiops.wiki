@@ -16,7 +16,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] Execute the [manual tests for the GUI packages][manual-tests]
 - [ ] For a major or minor release: Merge `dev` into `main` (via PR) 
     - Patches releases are kept and tagged `*-hotfix` branch
-- [ ] Tag main or `*-hotfix` with the version (ex. `v10.2.1`, see [Versioning][versioning] )
+- [ ] Tag the `main` or `*-hotfix` branch with the final release version (ex. `v10.2.1`, see [Versioning][versioning] )
 - [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main`
 - [ ] Make the `dev` branch point to `main`
   - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard main`
