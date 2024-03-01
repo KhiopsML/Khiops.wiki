@@ -28,19 +28,20 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] For a major or minor release: Merge `dev` into `main` (via PR) 
     - Patches releases are kept and tagged `*-hotfix` branch
 - [ ] Tag the `main` or `*-hotfix` branch with the final release version (ex. `v10.2.1`, see [Versioning][versioning] ) and set it as "latest"
-  - **This unblocks the update of the website**
-- [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main` 
+- [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new [github release entry][khiops-releases]
+- [ ] Remove any packages that haven't been deemed to release
+  - We create more package than we release for testing purposes
+- [ ] Sign the windows package and replace it in the release
+- [ ] Release enablers: `khiops-python`, `khiops-notebook`.
+  - **At this point the update of the website is unblocked**
 
+#### Final Git Manipulations
+- [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main` 
 - [ ] Make the `dev` branch point to `main`
   - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard main`
   - In the repo's [branch protecting settings][branch-settings] remove temporarily "Require a pull request before merging"
   - Locally execute `git push`
   - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before merging"
-- [ ] Write the release notes in the new release entry
-- [ ] Remove any packages that haven't been deemed to release
-  - We create more package than we release for testing purposes
-- [ ] Sign the windows package and replace it in the release
-- [ ] Unblock downstream releases: `khiops-python`, `khiops-notebook`.
 
 [pack-debian]: https://github.com/KhiopsML/khiops/actions/workflows/pack-debian.yml
 [pack-rpm]: https://github.com/KhiopsML/khiops/actions/workflows/pack-rpm.yml
