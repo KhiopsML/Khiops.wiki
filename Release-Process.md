@@ -4,19 +4,20 @@ _In progress_
 _You may copy this release checklist in a release issue add ad-hoc tasks for a specific release._
 
 - [ ] Update the `README.txt` and `WHATSNEW.txt`
-- [ ] Create in the `dev` branch a pre-release tag (alpha, beta or release candidate, see [Versioning][versioning]) 
-  - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
-- [ ] Execute the end-to-end tests (aka. LearningTest) in all supported environments
-  - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
-- [ ] Execute the [manual tests for the GUI packages][manual-tests]
 - [ ] Update the [pdf documentation][pdf-docs]
 - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
   - Update the versions of all assets that require an update
-- [ ] Merge `dev` into `main` (via PR)
-- [ ] Tag main with the version (ex. `v10.2.1`, see [Versioning][versioning] )
+- [ ] Create a pre-release tag in the `dev` or a `*-hotfix` branch. The tag may be alpha, beta or release candidate, see [Versioning][versioning]. 
+  - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
+- [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
+  - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
+- [ ] Execute the [manual tests for the GUI packages][manual-tests]
+- [ ] For a major or minor release: Merge `dev` into `main` (via PR) 
+    - Patches releases are kept and tagged `*-hotfix` branch
+- [ ] Tag main or `*-hotfix` with the version (ex. `v10.2.1`, see [Versioning][versioning] )
 - [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main`
-- [ ] Rebase `dev` onto `main`
-  - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git rebase main`
+- [ ] Make the `dev` branch point to `main`
+  - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard main`
   - In the repo's [branch protecting settings][branch-settings] remove temporarily "Require a pull request before merging"
   - Locally execute `git push`
   - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before merging"
@@ -27,6 +28,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 [pack-debian]: https://github.com/KhiopsML/khiops/actions/workflows/pack-debian.yml
 [pack-rpm]: https://github.com/KhiopsML/khiops/actions/workflows/pack-rpm.yml
 [pack-nsis]: https://github.com/KhiopsML/khiops/actions/workflows/pack-nsis.yml
+[manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
 [win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
