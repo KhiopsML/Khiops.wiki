@@ -6,7 +6,12 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] Update the `README.txt` and `WHATSNEW.txt`
 - [ ] Update the [pdf documentation][pdf-docs]
 - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
-  - Update the versions of all assets that require an update
+  - Update the versions of all assets that require an update namely:
+    - Khiops Visualization
+    - Khiops Covisualization
+    - Khiops PDF Docs
+    - Java JRE installer
+    - MS MPI installer
 - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch. The tag may be alpha, beta or release candidate, see [Versioning][versioning]. 
   - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
 - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
