@@ -28,7 +28,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] For a major or minor release: Merge `dev` into `main` (via PR) 
     - Patches releases are kept and tagged `*-hotfix` branch
 - [ ] Tag the `main` or `*-hotfix` branch with the final release version (ex. `v10.2.1`, see [Versioning][versioning] ) and set it as "latest"
-  - This unblocks the update of the website
+  - **This unblocks the update of the website**
 - [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main` 
 
 - [ ] Make the `dev` branch point to `main`
