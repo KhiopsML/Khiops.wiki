@@ -3,7 +3,7 @@ _In progress_
 
 _You may copy this release checklist in a release issue add ad-hoc tasks for a specific release._
 
-- [ ] Update the `README.txt` and `WHATSNEW.txt`
+- [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
 - [ ] Update the [pdf documentation][pdf-docs]
 - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
   - Update the versions of all assets that require an update namely:
