@@ -32,6 +32,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] Write the release notes in the new release entry
 - [ ] Remove any packages that haven't been deemed to release
   - We create more package than we release for testing purposes
+- [ ] Sign the windows package and replace it in the release
 - [ ] Unblock downstream releases: `khiops-python`, `khiops-notebook`.
 
 [pack-debian]: https://github.com/KhiopsML/khiops/actions/workflows/pack-debian.yml
