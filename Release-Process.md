@@ -7,8 +7,10 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] Update the [pdf documentation][pdf-docs]
 - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
   - Update the versions of all assets that require an update
-- [ ] Create a pre-release tag in the `dev` or a `*-hotfix` branch. The tag may be alpha, beta or release candidate, see [Versioning][versioning]. 
+- [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch. The tag may be alpha, beta or release candidate, see [Versioning][versioning]. 
   - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
+- [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
+  - The will upload to a test channel the conda packages for Khiops
 - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
   - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
 - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -24,6 +26,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
 - [ ] Write the release notes in the new release entry
 - [ ] Remove any packages that haven't been deemed to release
   - We create more package than we release for testing purposes
+- [ ] Unblock downstream releases: `khiops-python`, `khiops-notebook`.
 
 [pack-debian]: https://github.com/KhiopsML/khiops/actions/workflows/pack-debian.yml
 [pack-rpm]: https://github.com/KhiopsML/khiops/actions/workflows/pack-rpm.yml
