@@ -16,7 +16,7 @@ _You may copy this release checklist in a release issue add ad-hoc tasks for a s
   - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
 - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
   - The will upload to a test channel the conda packages for Khiops
-  - Example: `git tag 10.2.1-a1 dev`
+  - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
 - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
   - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
 - [ ] Execute the [manual tests for the GUI packages][manual-tests]
