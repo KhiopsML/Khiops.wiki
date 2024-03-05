@@ -1,58 +1,61 @@
-_In progress_
-# Release Checklist Template
+# Release Checklist
 
-_You may copy this release checklist in a release issue add ad-hoc tasks for a specific release._
+_Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Release-Process#release-checklist-code) of this page you'll find the markdown source of this checklist to paste it in a release issue_
 
-### Preparation
-- [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
-- [ ] Update the [pdf documentation][pdf-docs]
-- [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
-  - Update the versions of all assets that require an update namely:
-    - Khiops Visualization
-    - Khiops Covisualization
-    - Khiops PDF Docs
-    - Java JRE installer
-    - MS MPI installer
+- **Preparation**
+  - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
+  - [ ] Update the [PDF documentation][pdf-docs]
+  - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
+    - Update the versions of all assets that require an update, namely:
+      - Khiops Visualization
+      - Khiops Covisualization
+      - Khiops PDF Docs
+      - Java JRE installer
+      - MS MPI installer
+- **Full Test Loop**
+  - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch. The tag may be alpha, beta or
+  release candidate, see [Versioning][versioning].
+    - This will create a pre-release entry in the [release section][khiops-releases] with all the
+    the CICD generated packages
+  - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
+    - The will upload to a test channel the conda packages for Khiops
+    - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
+  - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
+    - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
+  - [ ] Execute the [manual tests for the GUI packages][manual-tests]
 
-### Test Loop
-- [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch. The tag may be alpha, beta or release candidate, see [Versioning][versioning]. 
-  - This will create a pre-release entry in the [release section][khiops-releases] with all the the CICD generated packages
-- [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
-  - The will upload to a test channel the conda packages for Khiops
-  - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
-- [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
-  - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
-- [ ] Execute the [manual tests for the GUI packages][manual-tests]
+- **Finalize the Release**
+  - [ ] For a `MAJOR` or `MINOR` release: Merge `dev` into `main` (via PR)
+      - `PATCH` releases are kept and tagged `*-hotfix` branch
+  - [ ] Create the final release tag (see also [Versioning][versioning]):
+      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag v10.3.0` then `git push --tags`)
+      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push --tags`)
+  - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
+        [github release entry][khiops-releases]
+  - [ ] Remove any packages that haven't been deemed to release
+    - We create more package than we release for testing purposes
+  - [ ] Sign the Windows package and replace it in the release
+  - [ ] Release enablers: `khiops-python`, `khiops-notebook`.
+    - **At this point the update of the website is unblocked**
 
-#### Finalize
-- [ ] For a major or minor release: Merge `dev` into `main` (via PR) 
-    - Patches releases are kept and tagged `*-hotfix` branch
-- [ ] Tag the `main` or `*-hotfix` branch with the final release version (ex. `v10.2.1`, see [Versioning][versioning] ) and set it as "latest"
-- [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new [github release entry][khiops-releases]
-- [ ] Remove any packages that haven't been deemed to release
-  - We create more package than we release for testing purposes
-- [ ] Sign the windows package and replace it in the release
-- [ ] Release enablers: `khiops-python`, `khiops-notebook`.
-  - **At this point the update of the website is unblocked**
+- **Final Git Manipulations**
+  - Only for `MAJOR` or `MINOR` releases, update the main
+  - [ ] Create branch `*-hotfix` branched from the tagged commit in `main`
+  - [ ] Make the `dev` branch point to `main`
+    - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard
+    main`
+    - In the repo's [branch protecting settings][branch-settings] remove temporarily "Require a pull
+    request before merging"
+    - Locally execute `git push`
+    - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
+    merging"
 
-#### Final Git Manipulations
-- [ ] Create branch `v10.2.1-hotfix` branched from the tagged commit in `main` 
-- [ ] Make the `dev` branch point to `main`
-  - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard main`
-  - In the repo's [branch protecting settings][branch-settings] remove temporarily "Require a pull request before merging"
-  - Locally execute `git push`
-  - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before merging"
-
-[pack-debian]: https://github.com/KhiopsML/khiops/actions/workflows/pack-debian.yml
-[pack-rpm]: https://github.com/KhiopsML/khiops/actions/workflows/pack-rpm.yml
-[pack-nsis]: https://github.com/KhiopsML/khiops/actions/workflows/pack-nsis.yml
-[manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
-[khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
-[win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
+[khiops-releases]: https://github.com/KhiopsML/khiops/releases
+[manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
 [pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
 [versioning]: https://github.com/KhiopsML/khiops/wiki/Release-Process#versioning
-
+[win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
 
 # Versioning
 
@@ -168,3 +171,57 @@ OS:
 - Check that the files were removed
   - `MODL*` `khiops` and `khiops-env` `khiops-coclustering` from `/usr/bin`
   - `norm.jar`, `khiops.jar` from TBD
+
+
+# Release Checklist Code
+```md
+- **Preparation**
+  - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
+  - [ ] Update the [PDF documentation][pdf-docs]
+  - [ ] Update the technical repo [khiops-win-install-assets][win-install-assets]
+    - Update the versions of all assets that require an update, namely:
+      - Khiops Visualization
+      - Khiops Covisualization
+      - Khiops PDF Docs
+      - Java JRE installer
+      - MS MPI installer
+- **Full Test Loop**
+  - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch. The tag may be alpha, beta or
+  release candidate, see [Versioning][versioning].
+    - This will create a pre-release entry in the [release section][khiops-releases] with all the
+    the CICD generated packages
+  - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
+    - The will upload to a test channel the conda packages for Khiops
+    - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
+  - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
+    - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
+  - [ ] Execute the [manual tests for the GUI packages][manual-tests]
+
+- **Finalize the Release**
+  - [ ] For a `MAJOR` or `MINOR` release: Merge `dev` into `main` (via PR)
+      - `PATCH` releases are kept and tagged `*-hotfix` branch
+  - [ ] Create the final release tag (see also [Versioning][versioning]):
+      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag v10.3.0` then `git push --tags`)
+      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push --tags`)
+  - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
+        [github release entry][khiops-releases]
+  - [ ] Remove any packages that haven't been deemed to release
+    - We create more package than we release for testing purposes
+  - [ ] Sign the Windows package and replace it in the release
+  - [ ] Release enablers: `khiops-python`, `khiops-notebook`.
+    - **At this point the update of the website is unblocked**
+
+- **Final Git Manipulations**
+  - Only for `MAJOR` or `MINOR` releases, update the main
+  - [ ] Create branch `*-hotfix` branched from the tagged commit in `main`
+  - [ ] Make the `dev` branch point to `main`
+    - Locally execute `git fetch`, then `git switch main`, `git switch dev` and `git reset --hard
+    main`
+    - In the repo's [branch protecting settings][branch-settings] remove temporarily "Require a pull
+    request before merging"
+    - Locally execute `git push`
+    - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
+    merging"
+```
+
+
