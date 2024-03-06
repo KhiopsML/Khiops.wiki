@@ -43,7 +43,7 @@ _Note that this is a typical workflow, some steps may vary, skipped or done in a
   - This is to encourage opportunistic fixes
 
 # Commit Guidelines
-Commits should be as atomic as possible
+Commits should be as atomic as possible, while being not too small to be linked to a consistent minimal update
 
 # Useful alias
 The following git alias shows the commit log as a DAG in choronolical order
@@ -63,13 +63,14 @@ git lol
 `pre-commit install`
 
 Pre-commit allaow to standardise the files: formatting, adding licences, etc.
-Theu are performed automaticaly before each commit.
+They are performed automaticaly before each commit.
 You can also force a pre-commit: `pre-commit run --all-files`
 
 
 #### Branches
 
 `git branch --all`: to see all branches on your local repo
+
 `git switch branch_name`: to switch to your branch
 
 
@@ -103,7 +104,8 @@ Commit message
 #### Rebase a branch
 
 You may want to refresh a branch if its origin has been updated since the branch was developed.
-You thus need to _rebase_ your branch `branch-name` on `dev` to get the last version of the source
+
+You thus need to _rebase_ your branch `branch-name` on `dev`
   - refresh the local repo on _dev_
     `git switch dev`
     `git fetch`
@@ -129,9 +131,10 @@ Prerequistes:
 - show log in UI mode: `gitk`
 
 
-#### See previous versions 
+#### See previous versions of a file
 
 `git log -p file_name`: show last updates in shell mode
+
 `gitk file_name`: in UI mode
 
 
