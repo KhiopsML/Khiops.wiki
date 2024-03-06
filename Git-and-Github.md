@@ -60,11 +60,11 @@ git lol
 #### New local repo
 
 `git clone https://github.com/KhiopsML/khiops.git`
-`pre-commit install`
 
-Pre-commit allaow to standardise the files: formatting, adding licences, etc.
-They are performed automaticaly before each commit.
-You can also force a pre-commit: `pre-commit run --all-files`
+`pre-commit install`
+- Pre-commit allow to standardise the files: formatting, adding licences, etc.
+- They are performed automaticaly before each commit.
+- You can also force a pre-commit: `pre-commit run --all-files`
 
 
 #### Branches
@@ -92,7 +92,7 @@ Standard commit
 
 Update previous commit for a minor change (ex: typo)
 - `git commit --amend` 
-- `git commit --amend --no-edit`: idem, without update the commit message
+- `git commit --amend --no-edit`: idem, without updating the commit message
 - `git push --force`: to force the update of the central repo by replacing the commit by the update
 
 Commit message
