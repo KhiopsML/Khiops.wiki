@@ -1,5 +1,3 @@
-# Minimum guide for main git commands
-
 #### New local repo
 `git clone https://github.com/KhiopsML/khiops.git`
 `pre-commit install`: to format the files
