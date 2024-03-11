@@ -1,6 +1,3 @@
-
-# Common Git Command Sequences
-
 ## (Re)Create a fresh copy of the repository
 Use the `git clone` command to obtain a fresh copy of the repository. Note that you will obtain all
 branches and the full history of the repository.
