@@ -2,5 +2,6 @@
 - [[Setting Up the Development Environment|Setting-Up-the-Development-Environment]]
 - [[Git & Github|Git-and-Github]]
   - [[Git minimum guide|Minimum guide for main git commands]]
+  - [[Git guide|Common Git Command Sequences]]
 - [[Building Khiops|Building-Khiops]]
 - [[Release Process|Release-Process]]
