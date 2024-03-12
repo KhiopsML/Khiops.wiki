@@ -5,11 +5,13 @@ We use the [GoogleTest framework](http://google.github.io/googletest/). This fra
 
 To facilitate the transformation of the in-class methods into the googletest framework, we have defined a macro KHIOPS_TEST in [test/Utils/TestServices.h](../blob/dev/test/Utils/TestServices.h). This macro makes it easier to write a unit test when you already have a test method that writes its results to standard output. Some examples are available in the unit tests of the base library: [test/Norm/base_test.cpp](../blob/dev/test/Norm/base_test.cpp).
 
-To run unit tests with mpi, we provide an [environment](../blob/dev/test/Utils/MpiEnvironment.h) and a [fixture](../tree/dev/test/Utils/ParallelTest.h). They are used in the project [test/Parallel-mpi](../tree/dev/test/Parallel-mpi). This project is intended to contain all the parallel tests: any new google test on this binary could be run in parallel (the binary must be launched with the mpiexec command)
-
 The test directory contains 5 directories dedicated to the unit tests:
 - Norm: to test Norm libraries
 - Learning: to test Learning libraries, produces the binary `learning_test`
 - Parallel: to test sequential features of the Parallel library, produces `parallel_test`
 - Parallel-mpi: to test parallel features, produces `parallel_mpi_test`. The binary can be launched in standalone mode (run sequential and simulated parallel) and with `mpiexec`.
 - Utils: utils to run parallel test and new macros to run old style tests (compare stdout with a ref file).
+
+### Unit Tests and mpi
+
+To run unit tests with mpi and the parallel library, we provide an [environment](../blob/dev/test/Utils/MpiEnvironment.h) and a [fixture](../tree/dev/test/Utils/ParallelTest.h). They are used in the project [test/Parallel-mpi](../tree/dev/test/Parallel-mpi). This project is intended to contain all the parallel tests: any new google test on this binary could be run in parallel (the binary must be launched with the mpiexec command)
