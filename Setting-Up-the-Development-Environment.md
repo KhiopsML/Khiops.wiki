@@ -12,6 +12,15 @@
 - A MPI Development Kit:
   - Windows: [MSMPI SDK](https://winstall.app/apps/Microsoft.msmpisdk)
   - Linux and MacOs: [MPICH](https://www.mpich.org/)
+- A bison and flex Development Kit: optional
+  - necessary only if the src\Learning\KWData lex and yac files need to be recompiled for Khiops dictionary analysis
+  - Windows
+    - install last version of [win bison and flex](https://github.com/lexxmark/winflexbison/releases)
+    - set the the directory for the bison and flex binaries in the path
+    - optional: cohabitation with [Gow - The lightweight alternative to Cygwin](https://github.com/bmatzelle/gow)
+      - when Gow is installed, Gow's bison and flex binaries are used by mistake
+      - fix: in the gow bin directory, rename flex.exe to NO_flex.exe and bison.exe to NO_bison.exe
+
 - A Git installation
   - Windows: [Git for Windows](https://gitforwindows.org/)
     - Includes Git Bash and Terminal
