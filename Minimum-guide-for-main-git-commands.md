@@ -1,52 +1,57 @@
 #### New local repo
-`git clone https://github.com/KhiopsML/khiops.git`
-
-`pre-commit install`: to format the files
+```bash
+git clone https://github.com/KhiopsML/khiops.git
+pre-commit install     # to format the files
+```
 
 #### Branches
-`git branch --all`: to see all branches on your local repo
-
-`git switch branch_name`: to switch to your branch
+```bash
+git branch --all       # to see all branches on your local repo
+git switch branch_name # to switch to your branch
+```
 
 #### Preparing a commit
-`git status` show usefull info: current branch, and current status of modified files
-  - manage the files to be added to the commit
-
-`git add -u`: to take into account all updates files
-
-`git add file_name`: to add a specific file
-
-`git mv file_name new_file_name`: to rename a file
+- show usefull info: current branch, and current status of modified files
+```bash
+git status
+```
+- manage the files to be added to the commit
+```bash
+git add -u                     # to take into account all updates files
+git add file_name              # to add a specific file
+git mv file_name new_file_name # to rename a file
+```
 
 #### Making a commit
-`git commit`
+```bash
+git commit
+git push   # to update to central repo
+```
 
-`git push`: to update to central repo
-  - Commit message
-    - first line is the title, and it should short explaining the What the commit does
-    - followed by an empty line, and then detailed comments if necessary
-    - good practise: use your IDE to check your changes and write a synthetic summary
+Commit message
+- first line is the title, and it should short explaining the What the commit does
+- followed by an empty line, and then detailed comments if necessary
+- good practise: use your IDE to check your changes and write a synthetic summary
   - Updating previous commit for a minor change (ex: typo)
-
-`git commit --amend` 
-
-`git commit --amend --no-edit`: idem, without update the commit message
-
-`git push --force`: required to force the update of the central repo after the amend
+```bash
+git commit --amend 
+git commit --amend --no-edit # idem, without update the commit message
+git push --force             # required to force the update of the central repo after the amend
+```
 
 #### Rebasing a branch
 You may want to refresh a branch if its origin has been updated since the branch was developed.
 You thus need to _rebase_ your branch `branch-name` on `dev` to get the last version of the source
 - refresh the local repo on _dev_
-
- `git switch dev`
-
- `git pull`
+```bash
+git switch dev
+git pull
+```
 - take into account the last commit of _dev_
-
- `git switch branch-name`
-
- `git rebase dev`
+```bash
+git switch branch-name
+git rebase dev
+```
 - resolve conflicts and make a commit again
 
 #### Pull request
@@ -56,24 +61,24 @@ You thus need to _rebase_ your branch `branch-name` on `dev` to get the last ver
     - for major pull requests, may require all LearningTest non-regression tests to be verified
 
 #### History of commit notes
-`git log`
-
-`git log --oneline`: with titles only
-
-`git log -n`: last n commits
-
-`gitk`: show log in UI mode
-
+```bash
+git log
+git log --oneline # with titles only
+git log -n        # last n commits
+gitk              # show log in UI mode
+```
 
 #### See previous versions 
-`git log -p file_name`: show last updates in shell mode
-
-`gitk file_name`: in UI mode
+```bash
+git log -p file_name # show last updates in shell mode
+gitk file_name       # in UI mode
+```
 
 #### Switch to a previous commit
-`git log --oneline`: to see previous commit with their commit_hash
-
-`git switch -d commit_hash`
+```bash
+git log --oneline          # to see previous commit with their commit_hash
+git switch -d commit_hash
+```
 
 ### Using github for temporary backups
 
