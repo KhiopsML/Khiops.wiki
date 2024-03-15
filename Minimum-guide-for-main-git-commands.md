@@ -50,10 +50,12 @@ You thus need to _rebase_ your branch `branch-name` on `dev` to get the last ver
 
 
 #### See previous versions 
-
 `git log -p file_name`: show last updates in shell mode
 `gitk file_name`: in UI mode
 
+#### Switch to a previous commit
+`git log --oneline`: to see previous commit with their commit_hash
+`git switch -d commit_hash`
 
 ### Using github for temporary backups
 
