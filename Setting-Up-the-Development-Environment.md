@@ -43,6 +43,7 @@ git config --global core.autocrlf true
 # Use Git Bash in windows
 ssh-keygen -t ed25519 -C "your@email.com"
 ```
+  - This normally creates the files `id_ed25519` and `id_ed25519.pub` in `~/.ssh`. If they are create elsewhere move the to `.ssh`.
 - Copy the contents of the file containing the public key: `~/.ssh/id_ed25519.pub`
 - In GitHub, click your icon and go to **Settings**. There go to the **SSH and GPG** section and click on **New SSH key**
 - Then copy the contents of your public key in the input text.
