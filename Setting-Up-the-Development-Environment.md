@@ -43,7 +43,7 @@ git config --global core.autocrlf true
 # Use Git Bash in windows
 ssh-keygen -t ed25519 -C "your@email.com"
 ```
-  - This normally creates the files `id_ed25519` and `id_ed25519.pub` in `~/.ssh`. If they are create elsewhere move the to `.ssh`.
+- This creates the files `id_ed25519` and `id_ed25519.pub` in `~/.ssh`. If they are create elsewhere move them to `.ssh`.
 - Copy the contents of the file containing the public key: `~/.ssh/id_ed25519.pub`
 - In GitHub, click your icon and go to **Settings**. There go to the **SSH and GPG** section and click on **New SSH key**
 - Then copy the contents of your public key in the input text.
@@ -82,7 +82,7 @@ pre-commit run --all-files
 #### 4.1) In Visual Studio 2022
 - Open Visual Studio and select **Open Local Folder** and select your local `khiops` folder
   - This may take a few minutes to finish, you can see the current status by selecting the `CMake` output in the output sub-window.
-- At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All"
+- At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All**.
 
 #### 4.2) In Visual Studio Code
 - Make sure you have installed the extension mentioned [above](#system-requirements).
