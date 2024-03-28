@@ -65,10 +65,12 @@ The versioning scheme for Khiops has the following format `MAJOR.MINOR.PATCH{-PR
 - `MINOR` is a number and marks a minor release. It contains minor features and bug fixes.
 - `PATCH` is a number and marks a patch release. It contains only bug fixes.
 - `PRE_RELEASE` is one of `a`, `b`, `rc` marks a pre-release status:
-  - `a` is an Alpha release : A limited release for initial private testing.
-  - `b` is a Beta release : A wider release for public testing.
+  - `a` is an Alpha "release" : A stable version of the code that may be released for private testing.
+  - `b` is a Beta release : A release for public testing.
   - `rc` is a Release Candidate : a candidate for a release. If we find no major bugs it may become a definitive release.
 - `PR_INCREMENT`: Numerical increment for a pre-release.
+
+Any `MAJOR`, `MINOR` and `PATCH` release is widely available, so any enabler such as `khiops-python` or `khiops-docker` must be upgraded to complete the release. 
 
 After the final release for an major series, the subsequent versions are all alpha until the beta for the next version is declared.
 For example:
