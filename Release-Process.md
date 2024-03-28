@@ -76,6 +76,8 @@ After the final release for an major series, the subsequent versions are all alp
 For example:
 The last version of the 10 series is 10.2.x so the development versions are 10.5.0-a.1 until the new major release alpha version are available.
 
+_TODO:_ Lifecycle of the pre-releases (the "github release" part, the tag will remain).
+
 ## Khiops Enablers
 TBD
 
