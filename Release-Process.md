@@ -28,7 +28,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] For a `MAJOR` or `MINOR` release: Merge `dev` into `main` (via PR)
       - `PATCH` releases are kept and tagged `*-hotfix` branch
   - [ ] Create the final release tag (see also [Versioning][versioning]):
-      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag v10.3.0` then `git push --tags`)
+      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag 10.3.0` then `git push --tags`)
       - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push --tags`)
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
