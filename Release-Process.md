@@ -72,11 +72,13 @@ The versioning scheme for Khiops has the following format `MAJOR.MINOR.PATCH{-PR
 
 Any `MAJOR`, `MINOR` and `PATCH` release is widely available, so any enabler such as `khiops-python` or `khiops-docker` must be upgraded to complete the release. 
 
-After the final release for an major series, the subsequent versions are all alpha until the beta for the next version is declared.
+After the final release for a major series, the subsequent versions are all alpha until the beta for the next version is declared.
 For example:
 The last version of the 10 series is 10.2.x so the development versions are 10.5.0-a.1 until the new major release alpha version are available.
 
-_TODO:_ Lifecycle of the pre-releases (the "github release" part, the tag will remain).
+Unlike the major versions, the pre-release are not intended to be accessible permanently. The github release containing the pre-release will be removed when the next (pre-)release will be released (although the git tag will remain).
+
+Note about packages version: when a change appears in the package itself (no change in the binaries), a new minor version is released. It is for instance the case when the windows installer updates a new version of the khiops visualization tool. 
 
 ## Khiops Enablers
 Enablers should use the Khiops version as an anchor and add a suffix to build their own versions.
