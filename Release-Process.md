@@ -79,11 +79,11 @@ The last version of the 10 series is 10.2.x so the development versions are 10.5
 _TODO:_ Lifecycle of the pre-releases (the "github release" part, the tag will remain).
 
 ## Khiops Enablers
-Enablers (`khiops-python`) user the Khiops version as an anchor and add a suffix.
+Enablers should use the Khiops version as an anchor and add a suffix to build their own versions.
 
 - `khiops-python`: https://github.com/KhiopsML/khiops-python/blob/dev/CONTRIBUTING.md#versioning
 - `khiops-docker`: TBD
-- `khiops-visualization`: TBD
+- `khiops-visualization`: TBD (Execption to the rule)
 
 ## Git Tags
 Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
