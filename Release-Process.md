@@ -178,7 +178,7 @@ OS:
   $ xhost +
   $ # Display graphics windows from the Docker container on the same screen address as the host computer
   $ # Share UNIX sockets between the Xorgs of the host and Docker container
-  $ docker run -it --network=host -e DISPLAY=$DISPLAY -v  /tmp/.X11-unix:/tmp/.X11-unix:ro ubuntu20.04
+  $ docker run -it --network=host -e DISPLAY=$DISPLAY -v  /tmp/.X11-unix:/tmp/.X11-unix:ro os_codename:os_version
   ```
   Then install and launch the Khiops desktop application from the shell as usual.
 - Launch the Khiops applications
