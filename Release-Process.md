@@ -172,14 +172,16 @@ OS:
 
 ### Checklist
 - Install with the proper method in each OS
-- For seamlessly testing on several Linux distributions, one can use Docker images of the relevant distributions. To be able to launch GUIs though, the following supplemental manipulations are required on the _host_ system (where Docker is launched from):
+- Use Docker images for seamlessly test on several Linux distributions. To do this execute the following manipulations on the _host_ system (where Docker is launched from):
   ```sh
-  $ # Enable X clients to connect from any host (not only localhost)
-  $ xhost +
-  $ # Display graphics windows from the Docker container on the same screen address as the host computer
-  $ # Share UNIX sockets between the Xorgs of the host and Docker container
-  $ docker run -it --network=host -e DISPLAY=$DISPLAY -v  /tmp/.X11-unix:/tmp/.X11-unix:ro os_codename:os_version
-  $ # After Docker session is finished, secure access to the host's X server again
+  # Enable X clients to connect from any host (not only localhost)
+  xhost +
+
+  # Display graphics windows from the Docker container on the same screen address as the host computer
+  # Share UNIX sockets between the Xorgs of the host and Docker container
+  docker run -it --network=host -e DISPLAY=$DISPLAY -v  /tmp/.X11-unix:/tmp/.X11-unix:ro os_codename:os_version
+
+  # After Docker session is finished, secure access to the host's X server again
   $ xhost -
   ```
   Then install and launch the Khiops desktop application from the shell as usual.
