@@ -91,10 +91,13 @@ Enablers should use the Khiops version as an anchor and add a suffix to build th
 Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
 Currently, they trigger the creation of an entry in the "Releases" section of the GitHub repository. This entry contain all linux and windows packages. If some of them do not pass the end-to-end tests they should be removed from a final release.
 
-The following checklists describe the manual tests for the Khiops packages to execute upon release.
-Each step has variants specified as sub-bullets. 
+Avoid deleting tags that are not alpha releases, as downstream packages (eg. `khiops-python`) may depend on them.
+
 
 # Manual Testing Procedure
+Below you'll find the checklists describe the manual tests for the Khiops packages to execute upon release.
+Each step has variants specified as sub-bullets.
+
 The result of each step should be report as
 - OK
 - Ok with warning:
@@ -102,6 +105,7 @@ The result of each step should be report as
     - We should think of a warning to put in the installation guide or troubleshooting section
 - KO
   - Give the maximum context information to the developers to reproduce the problem
+
 
 
 ## Windows
