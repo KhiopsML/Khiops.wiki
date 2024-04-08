@@ -176,7 +176,7 @@ OS:
 
 ### Checklist
 - Install with the proper method in each OS
-- Use Docker images for seamlessly test on several Linux distributions. To do this execute the following manipulations on the _host_ system (where Docker is launched from):
+- Use Docker images to seamlessly test on several Linux distributions. To do this execute the following manipulations on the _host_ system (where Docker is launched from):
   ```sh
   # Enable X clients to connect from any host (not only localhost)
   xhost +
@@ -186,7 +186,7 @@ OS:
   docker run -it --network=host -e DISPLAY=$DISPLAY -v  /tmp/.X11-unix:/tmp/.X11-unix:ro os_codename:os_version
 
   # After Docker session is finished, secure access to the host's X server again
-  $ xhost -
+  xhost -
   ```
   Then install and launch the Khiops desktop application from the shell as usual.
 - Launch the Khiops applications
