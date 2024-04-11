@@ -5,3 +5,4 @@
   - [[Git guide|Common Git Command Sequences]]
 - [[Building Khiops|Building-Khiops]]
 - [[Release Process|Release-Process]]
+- [[Coding Guidelines|Coding-Guidelines]]
