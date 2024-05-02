@@ -1,7 +1,7 @@
 #### New local repo
 ```bash
 git clone https://github.com/KhiopsML/khiops.git
-pre-commit install     # to format the files
+pre-commit install     # Re-install pre-commit scripts to run code formatting before each commit
 ```
 
 #### Branches
