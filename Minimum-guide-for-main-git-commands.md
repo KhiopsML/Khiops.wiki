@@ -3,6 +3,8 @@
 git clone https://github.com/KhiopsML/khiops.git
 pre-commit install     # Re-install pre-commit scripts to run code formatting before each commit
 ```
+- force a pre-commit: `pre-commit run --all-files`
+
 
 #### Branches
 ```bash
