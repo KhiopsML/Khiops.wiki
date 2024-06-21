@@ -6,8 +6,7 @@
     - Also install [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
     - In Windows: Also install [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022)
 
-- A Java 8 development kit (JDK)
-  - [Oracle](https://www.oracle.com/fr/java/technologies/downloads)
+- A Java development kit (JDK)
   - [Eclipse Temurin (OpenJDK)](https://adoptium.net/temurin/releases/)
 - A MPI Development Kit:
   - Windows: [MSMPI SDK](https://winstall.app/apps/Microsoft.msmpisdk)
