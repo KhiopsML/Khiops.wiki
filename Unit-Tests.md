@@ -15,3 +15,24 @@ The test directory contains 5 directories dedicated to the unit tests:
 ### Unit Tests and mpi
 
 To run unit tests with mpi and the parallel library, we provide an [environment](../blob/dev/test/Utils/MpiEnvironment.h) and a [fixture](../tree/dev/test/Utils/ParallelTest.h). They are used in the project [test/Parallel-mpi](../tree/dev/test/Parallel-mpi). This project is intended to contain all the parallel tests: any new google test on this binary could be run in parallel (the binary must be launched with the mpiexec command)
+
+### Launch unit tests
+
+#### From the test executables
+
+When the project is compiled, the following test executables are compiled and made available in the bin directory ("build/windows-msvc-release/bin" under Windows):
+- norm_test
+- parallel_test
+- parallel_mpi_test
+- learning_test
+
+To run a test executable, open a shell and run the executable: all associated tests will be executed and a report written to the shell.
+
+The test results are produced in a unit test directory (e.g. "test/UnitTests/Learning/results"). In the events of errors, you can compare the results with the reference results available in the "results.ref" directory.
+
+#### From the Visual C++ IDE under Windows
+
+Go to the test menu, then to the test explorer to select individual tests to run.
+
+
+
