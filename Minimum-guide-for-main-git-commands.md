@@ -87,7 +87,7 @@ git switch -d commit_hash
 
 Need: periodically save the current branch, even if it has not reached a stable state
 - make temporary commits, with the commit message prefixed with WIP (work in progress)
-  - push tehm to save them on the central repo
+  - push them to save them on the central repo
 - once development has stabilised, merge these temporary commits into a single commit (squash)
   - First of all, you need to get the sha1 (commit_hash) of the commit preceding the one you are going to squash
     - using `git log --oneline`
