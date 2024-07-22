@@ -74,7 +74,7 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-**Note for Anaconda + Windows:** You must add the `Scripts` directory of your Anaconda installation to the `PATH`. That way pre-commit will be available in any shell. With conda you can use conda install -c conda-forge identify pre-commit
+**Note for Anaconda + Windows:** You must add the `Scripts` directory of your Anaconda installation to the `PATH`. That way pre-commit will be available in any shell. With conda you can use `conda install -c conda-forge identify pre-commit`
 
 ### 4) Compile
 
