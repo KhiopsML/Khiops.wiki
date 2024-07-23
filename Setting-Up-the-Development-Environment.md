@@ -12,7 +12,7 @@
   - Windows: [MSMPI SDK](https://winstall.app/apps/Microsoft.msmpisdk)
   - Linux and MacOs: [MPICH](https://www.mpich.org/)
 - A bison and flex Development Kit: optional
-  - necessary only if the src\Learning\KWData lex and yac files need to be recompiled for Khiops dictionary analysis
+  - Necessary only if the src/Learning/KWData lex and yac files need to be recompiled for Khiops dictionary analysis
   - Windows
     - install last version of [win bison and flex](https://github.com/lexxmark/winflexbison/releases)
     - set the the directory for the bison and flex binaries in the path
@@ -28,13 +28,19 @@
 
 ## Quick Setup
 
-### 0) Configure Git for portable line endings (Windows only)
-In windows make sure you have enabled `core.autocrlf`
+### 1) Configure Git for portable line endings
+- Windows: make sure you have enabled `core.autocrlf`
 ```bash
 git config --global core.autocrlf true
 ```
 
-### 1) Configure an authentication method for Github
+- Linux/macOS: set `core.autocrlf` to `input` so any files with CRLF endings
+  will be committed to the repo with only LF endings.
+```bash
+git config --global core.autocrlf input
+```
+
+### 2) Configure an authentication method for Github
 
 #### Option 1: SSH
 - Create and configure a public-private key pair
@@ -56,14 +62,14 @@ ssh-keygen -t ed25519 -C "your@email.com"
 
 _TODO_
 
-### 2) Clone the repository
+### 3) Clone the repository
 Open a terminal and execute
 ```bash
 git clone git@github.com:KhiopsML/khiops.git
 cd khiops
 ```
 
-### 3) Install pre-commit in the repository
+### 4) Install pre-commit in the repository
 ```bash
 # Install the pre-commit Python package
 pip install pre-commit
@@ -76,19 +82,19 @@ pre-commit run --all-files
 
 **Note for Anaconda + Windows:** You must add the `Scripts` directory of your Anaconda installation to the `PATH`. That way pre-commit will be available in any shell. With conda you can use `conda install -c conda-forge identify pre-commit`
 
-### 4) Compile
+### 5) Compile
 
-#### 4.1) In Visual Studio 2022
+#### 5.1) In Visual Studio 2022
 - Open Visual Studio and select **Open Local Folder** and select your local `khiops` folder
   - This may take a few minutes to finish, you can see the current status by selecting the `CMake` output in the output sub-window.
 - At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All**.
 
-#### 4.2) In Visual Studio Code
+#### 5.2) In Visual Studio Code
 - Make sure you have installed the extension mentioned [above](#system-requirements).
 - Open VS Code go to the menu **File -> Open Folder** and select your local `khiops` folder
 - At the bottom bar you can select a debug or release preset (ex: _Windows MSVC Release_) and then click on the "⚙ Build" button nearby. 
 
-#### 4.3) From the command line
+#### 5.3) From the command line
 - Go to the `khiops` folder
 - For a given preset (ex: `windows-msvc-release`) execute
 ```bash
