@@ -45,5 +45,7 @@ If want to use your own settings, other than standard ones (ex. `CMAKE_CXX_COMPI
   - Whether to build the JARs implementing the Khiops Desktop GUI
 - `C11` (default `ON`)
   - Whether to use the C++11 standard.
+- `GENERATE_VIEWS` (default `ON`)
+  - Whether to regenerate the GUI CPP files to reflect changes in the `.dd` files.
 
 The presets mentioned above take the default values of these options.
