@@ -19,7 +19,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
     the CICD generated packages
   - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
     - The will upload to a test channel the conda packages for Khiops
-    - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
+    - Example: `git tag 10.2.1-a.1 dev`, then `git push origin tag 10.2.1-a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -28,8 +28,8 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] For a `MAJOR` or `MINOR` release: Merge `dev` into `main` (via PR)
       - `PATCH` releases are kept and tagged `*-hotfix` branch
   - [ ] Create the final release tag (see also [Versioning][versioning]):
-      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag 10.3.0` then `git push --tags`)
-      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push --tags`)
+      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag 10.3.0` then `git push origin tag 10.3.0`)
+      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push origin tag 10.2.1`)
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
@@ -221,7 +221,7 @@ OS:
     the CICD generated packages
   - [ ] Create a pre-release tag in the `dev` or `*-hotfix` branch of the `khiops-python` repository
     - The will upload to a test channel the conda packages for Khiops
-    - Example: `git tag 10.2.1-a1 dev`, then `git push --tags`
+    - Example: `git tag 10.2.1-a.1 dev`, then `git push origin tag 10.2.1-a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create a pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -230,8 +230,8 @@ OS:
   - [ ] For a `MAJOR` or `MINOR` release: Merge `dev` into `main` (via PR)
       - `PATCH` releases are kept and tagged `*-hotfix` branch
   - [ ] Create the final release tag (see also [Versioning][versioning]):
-      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag v10.3.0` then `git push --tags`)
-      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push --tags`)
+      - For a `MAJOR` or `MINOR` release: Tag the `main` branch (ex. `git tag 10.3.0` then `git push origin tag 10.3.0`)
+      - For a `PATCH` release: Tag the corresponding `*-hotfix` (ex. `git tag 10.2.1` then `git push origin tag 10.2.1`)
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
