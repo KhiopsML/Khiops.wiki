@@ -90,7 +90,6 @@ pre-commit run --all-files
 - At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All**.
 
 To run the MODL or MODL_Coclustering executable from the IDE, you must have a `launch.vs.json` parameter file under the `.vs`directory :
-[launch.vs.json](https://github.com/user-attachments/files/16942714/launch.vs.json)
 
 **Note:** This parameter file sets the `KhiopsFastExitMode` environment variable to `false` in order to use the scenario files and execute all instructions without an exit after the first error.
 
