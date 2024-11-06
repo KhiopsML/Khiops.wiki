@@ -50,7 +50,7 @@ git log -n4
 gitk
 
 # Shows a graph of the entire repo
-git log --graph --decorate --pretty=oneline --abbrev-commit --all
+git log --graph --decorate --pretty=oneline --abbrev-commit --branches --tags --remotes
 
 ```
 
