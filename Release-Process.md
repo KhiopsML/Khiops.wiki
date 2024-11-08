@@ -201,7 +201,7 @@ OS:
   - That the menu "Open Dictionary File..." opens in `/usr/bin` (or in the current directory where the `khiops` / `khiops_coclustering` command was launched)
   - That `Adult` supervised analysis works fine in `khiops`
   - That the resulting `AllReports.khj` work fine with the Khiops Visualization, launched on the _host_ machine if tests are done in Docker containers
-  - That, when launched without arguments in a shell in a Docker without display enabled, `khiops` and `khiops_coclustering` output `GUI is not available, please use the '-b' flag` is generated; if any argument besides `-b`, `-s` or `-v` is passed, then the command's help is displayed.
+  - That, when launched without arguments, or with any argument except for `-b`, `-s` or `-v`, in a shell in a Docker without display enabled, `khiops` and `khiops_coclustering` output `GUI is not available, please use the '-b' flag` is generated; if a non-existing argument is passed alongside with `-b`, then the command's help is displayed.
 - Uninstall the application
 - Check that the files were removed
   - `MODL*` `khiops` and `khiops-env` `khiops-coclustering` from `/usr/bin`
