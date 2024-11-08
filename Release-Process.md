@@ -196,9 +196,10 @@ OS:
 - Launch the Khiops applications
   - From the start menu
   - From the desktop icon (?)
+  - From a shell session (in Docker containers), via the `khiops` and `khiops_coclustering` commands
 - Check in the application:
-  - That the menu "Open Dictionary File..." opens in `/usr/bin` (?)
-  - That `Adult` supervised analysis works fine
+  - That the menu "Open Dictionary File..." opens in `/usr/bin` (or in the current directory where the `khiops` / `khiops_coclustering` command was launched)
+  - That `Adult` supervised analysis works fine in `khiops`
   - That the resulting `AllReports.khj` work fine with the Khiops Visualization
 - Uninstall the application
 - Check that the files were removed
