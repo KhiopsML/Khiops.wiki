@@ -34,7 +34,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more package than we release for testing purposes
-  - [ ] Sign the Windows package and replace it in the release
+  - [ ] Sign the Windows binaries, recreate the Windows package and replace it in the release
   - [ ] Release enablers: `khiops-python`, `khiops-notebook`.
     - **At this point the update of the website is unblocked**
 
