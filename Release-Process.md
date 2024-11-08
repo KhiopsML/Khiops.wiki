@@ -205,8 +205,8 @@ OS:
   - That, when launched without arguments, or with any argument except for `-b`, `-s` or `-v`, in a shell in a Docker without display enabled, `khiops` and `khiops_coclustering` output `GUI is not available, please use the '-b' flag` is generated; if a non-existing argument is passed alongside with `-b`, then the command's help is displayed.
 - Uninstall the application
 - Check that the files were removed
-  - `MODL*` `khiops` and `khiops-env` `khiops-coclustering` from `/usr/bin`
-  - `norm.jar`, `khiops.jar` from TBD
+  - `MODL*` `khiops` and `khiops_env` `khiops-coclustering` from `/usr/bin`
+  - `norm.jar`, `khiops.jar` from `/usr/share/khiops`, along with this directory as well
 
 
 # Release Checklist Code
