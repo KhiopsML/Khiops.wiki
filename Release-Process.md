@@ -176,6 +176,10 @@ OS:
 
 ### Checklist
 - Install with the proper method in each OS
+- Check output of `khiops_env`:
+  ```sh
+  khiops_env --env
+  ```
 - Use Docker images to seamlessly test on several Linux distributions. To do this execute the following manipulations on the _host_ system (where Docker is launched from):
   ```sh
   # Enable X clients to connect from any host (not only localhost)
