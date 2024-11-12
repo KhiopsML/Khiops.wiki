@@ -2,6 +2,7 @@
 - An IDE with support for C++ and CMake
   - [Visual Studio 2022](https://visualstudio.microsoft.com/vs/)
     - Make sure you enable C/C++ development tools at installation
+    - Install the extension 'Format document on Save'
   - [Visual Studio Code](https://code.visualstudio.com/)
     - Also install [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
     - In Windows: Also install [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022)
