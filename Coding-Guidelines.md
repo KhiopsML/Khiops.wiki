@@ -395,10 +395,12 @@ assert(oInstance != NULL)
 ```
 will make the program exit abruptly if `oInstance` is a `NULL` pointer.
 
-`Norm` provides the following three macros:
+`Norm` provides the following macros:
 - `assert`: Generic assertion to be used anywhere in the code
 - `require`: Asserts a method pre-condition (must be put after variable declarations)
 - `ensure`: Assert a method post-condition (must be put before the `return` statement)
+- `check`: Specifalisation of assert, to check that a pointer if not NULL (`check(oInstance )` is equivalent to `assert(oInstance != NULL)`)
+- `cast`: Cast of a sub-class of Object, with a cast control in debug mode (example: `myObject = cast(MyClass*, oInstance)`)
 
 Note that while semantically different, the mechanism of each assertion on failure is the same: exit
 abruptly the program.
