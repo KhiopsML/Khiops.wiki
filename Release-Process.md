@@ -235,7 +235,8 @@ OS:
     file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
   - [ ] Once the PR is approved, merge it into the `dev-v10` branch
-  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch (see [Versioning][versioning])
+  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch
+    (see [Versioning][versioning])
     - Example: `git tag 10.2.1-a.1 dev-v10`
 - **Full Test Loop**
   - [ ] Push the `x.y.z-(a|b|rc).w` pre-release tag
@@ -255,7 +256,8 @@ OS:
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
-  - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops` as release channel
+  - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops`
+    as release channel
   - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`),
     sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
