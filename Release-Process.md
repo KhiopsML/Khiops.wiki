@@ -220,7 +220,8 @@ OS:
 # Release Checklist Code
 ```md
 - **Preparation**
-  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch; check out the `prepare-release-x.y.z` branch
+  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch;
+    check out the `prepare-release-x.y.z` branch
   - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
@@ -230,7 +231,8 @@ OS:
       - Khiops PDF Docs
       - Java JRE installer
       - MS MPI installer
-  - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header file
+  - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header
+    file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
   - [ ] Once the PR is approved, merge it into the `dev-v10` branch
   - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch (see [Versioning][versioning])
@@ -254,7 +256,8 @@ OS:
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops` as release channel
-  - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`), sign it and replace it in the release
+  - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`),
+    sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
