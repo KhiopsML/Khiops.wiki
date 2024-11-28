@@ -49,3 +49,8 @@ If want to use your own settings, other than standard ones (ex. `CMAKE_CXX_COMPI
   - Whether to regenerate the GUI CPP files to reflect changes in the `.dd` files.
 
 The presets mentioned above take the default values of these options.
+
+These presets can be modified using :
+- CMakePresets.json: common file saved with commits, for common parameters
+  - can be used for tempooray settings, by setting an option to `ON`, applying the option, and resetting the option to `OFF` before the commit
+- CMakeUserPresets.json: user file not saved with commits, for user parameters.
