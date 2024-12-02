@@ -94,6 +94,7 @@ To run the MODL or MODL_Coclustering executable from the IDE, you must have a `l
 [launch.vs.json](https://github.com/user-attachments/files/17848901/launch.vs.json)
 
 **Note:** This parameter file exploits the "env" key for the following environement variables:
+- `KHIOPS_API_MODE`: set to `true` to apply API mode during development, with paths relative to the current working directory (otherwise, paths are relative to the data directory, in GUI mode),
 - `KhiopsFastExitMode`: set to `false` in order to use the scenario files and execute all instructions without an exit after the first error,
 - `LearningTestDir`: path of the user's `LearningTest` directory, used for debugging purposes with Visual Studio
 
