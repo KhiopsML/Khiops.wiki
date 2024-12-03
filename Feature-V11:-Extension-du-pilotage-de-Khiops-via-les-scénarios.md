@@ -226,13 +226,20 @@ Contraintes spécifique sur la structure du json:
 - chaque clé associé à une valeur chaine de caractères, et présente dans le scénario, doit exister sous une seule des deux variantes, avec ou sans préfixe _byte_.
 
 
-#### Remarques
+#### Choix d'implémentation principaux
 
-Le format Quoted-Printable pourrait être une alternative à l'encodage Byte64
-- préserve la lisibilité et est simple à encoder et décoder
-- mais est moins standard que Byte64 dans l'encodage des fichier json
-- cf. https://fr.wikipedia.org/wiki/Quoted-Printable
-- Support python: https://docs.python.org/3/library/quopri.html
+Choix techniques avec impacts utilisateur:
+- le fichier de paramètre json est lu et traite en entier de façon préalable, avec une taille limitée à 1 Mb
+- le fichier de commande est traite en flux, ce qui permet de n'avoir aucune limite de taille
+  - le nombre de liges non vides d'une structure LOOP ou IF est limité à 1000
+- toute ligne de commande peut être commentée, y compris les lignes du langage de pilotage de type IF ou LOOP
+- les lignes d'un fichier de commande template n'ont pas besoin de se terminer par un commentaire
+- toute __key__ du fichier de commande doit se trouver dans le fichier json
+- toute key du fichier json doit être utilisée dans le fichier de commande
+- les __key__ de paramétrage json ne peuvent concerner que la partie paramétrage utilisateur d'une valeur
+- toute erreur ou incohérence dans les fichiers de commande et de paramétrage json provoquent une erreur fatale
+
+#### Remarques
 
 Liens avec protobuf
 - cf. https://protobuf.dev/
@@ -240,16 +247,4 @@ Liens avec protobuf
 - une sous-utilisation de protobuf compatible avec la spécification ci-dessous parait pertinente
   - permet de produire une API de sérialisation de paramètres de méthode utilisable en pratique
   - permet de produire des json dans un format directement utilisable
-
-#### Choix d'implémentation principaux
-
-Choix techniques avec impacts utilisateur:
-- le fichier de paramètre json est lu et traite en entier de façon préalable, avec une taille limitée
-- le fichier de commande est traite en flux, ce qui permet de n'avoir aucune limite de taille
-- toute ligne de commande peut être commentée, y compris les lignes du langage de pilotage de type IF ou LOOP
-- les lignes d'un fichier de commande template n'ont pas besoin de se terminer par un commentaire
-- toute __key__ du fichier de commande doit se trouver dans le fichier json
-- toute key du fichier json doit être utilisée dans le fichier de commande
-- les __key__ de paramétrage json ne peuvent concerner que la partie paramétrage utilisateur d'une valeur
-- toute erreur ou incohérence dans les fichiers de commande et de paramétrage json provoquent une erreur fatale
 
