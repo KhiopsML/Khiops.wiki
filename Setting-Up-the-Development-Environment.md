@@ -85,18 +85,21 @@ pre-commit run --all-files
 
 ### 5) Compile
 
+**Note:** To exploit the test suites of LearningTest from the IDE, the following environnement variables must be set: 
+- `KHIOPS_API_MODE`: set to `true` to apply API mode during development, with paths relative to the current working directory (otherwise, paths are relative to the data directory, in GUI mode),
+- `KhiopsFastExitMode`: set to `false` in order to use the scenario files and execute all instructions without an exit after the first error.
+
+They are set in the kht_test script of the LearningTestTool.
+
 #### 5.1) In Visual Studio 2022
 - Open Visual Studio and select **Open Local Folder** and select your local `khiops` folder
   - This may take a few minutes to finish, you can see the current status by selecting the `CMake` output in the output sub-window.
 - At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All**.
 
 To run the MODL or MODL_Coclustering executable from the IDE, you must have a `launch.vs.json` parameter file under the `.vs`directory :
-[launch.vs.json](https://github.com/user-attachments/files/17980555/launch.vs.json)
+[launch.vs.json](https://github.com/user-attachments/files/17990249/launch.vs.json)
 
-**Note:** This parameter file exploits the "env" key for the following environement variables:
-- `KHIOPS_API_MODE`: set to `true` to apply API mode during development, with paths relative to the current working directory (otherwise, paths are relative to the data directory, in GUI mode),
-- `KhiopsFastExitMode`: set to `false` in order to use the scenario files and execute all instructions without an exit after the first error,
-- `LearningTestDir`: path of the user's `LearningTest` directory, used for debugging purposes with Visual Studio
+**Note:** This parameter file exploits the "currentDir" key to set the current working directory and the "env" key to set the `KHIOPS_API_MODE` and `KhiopsFastExitMode` environnement variables.
 
 #### 5.2) In Visual Studio Code
 - Make sure you have installed the extension mentioned [above](#system-requirements).
