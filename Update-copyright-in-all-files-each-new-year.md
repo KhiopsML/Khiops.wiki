@@ -17,7 +17,7 @@ Otherwise, the update is automatic:
 - scripts/update-copyright.py: to update all source files during the the pre-commit
 - src/Norm/genere/TableGenerator.cpp: to generate the correct copyright notice in the GUI genere tool
 
-Just force a pr(commut using `pre-commit run --all-files` to update the copyright in all the source files.
+Just force a pre-commit using `pre-commit run --all-files` to update the copyright in all the source files.
 
 
 
