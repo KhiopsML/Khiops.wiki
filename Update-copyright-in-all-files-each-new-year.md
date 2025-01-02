@@ -1,6 +1,6 @@
 Each new year, the copyright notice files must be updated in all files, according to the pattern `Copyright (c) 2023-2025 Orange. All rights reserved.` (with 2025 replaced by current year).
 
-The copyright notice must change manually in few files, where it is hard-coded:
+The copyright notice must be manually changed in few files, where it is hard-coded:
 - licence and release notes
   - LICENSE
   - packaging/common/khiops/README.txt
