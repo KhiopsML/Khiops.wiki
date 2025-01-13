@@ -39,6 +39,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops` as release channel
   - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`), sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
+  - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
@@ -261,6 +262,7 @@ OS:
   - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`),
     sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
+  - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`)
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
