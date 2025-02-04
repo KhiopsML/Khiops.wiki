@@ -23,6 +23,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
+    - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -32,10 +33,14 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Merge `dev-v10` (or `dev`) into `main` (via PR)
   - [ ] Create the final release tag (see also [Versioning][versioning]):
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
+      - This will create a pre-release entry in the [release section][khiops-releases] with all the
+    the CICD generated packages
+      - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `x.y.z`
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
+  - [ ] Make sure the Conda packages `x.y.z` have been pushed to the `khiops-dev` Conda channel
   - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops` as release channel
   - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`), sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
@@ -248,6 +253,7 @@ OS:
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
+    - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -257,10 +263,14 @@ OS:
   - [ ] Merge `dev-v10` (or `dev`) into `main` (via PR)
   - [ ] Create the final release tag (see also [Versioning][versioning]):
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
+      - This will create a pre-release entry in the [release section][khiops-releases] with all the
+    the CICD generated packages
+      - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `x.y.z`
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
+  - [ ] Make sure the Conda packages `x.y.z` have been pushed to the `khiops-dev` Conda channel
   - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops`
     as release channel
   - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`),
