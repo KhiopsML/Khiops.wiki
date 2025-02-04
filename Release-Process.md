@@ -23,7 +23,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-    - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
+    - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -35,7 +35,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-      - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `x.y.z`
+      - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
@@ -253,7 +253,7 @@ OS:
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-    - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
+    - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -265,7 +265,7 @@ OS:
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-      - This will push a set of Conda packages on the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `x.y.z`
+      - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
