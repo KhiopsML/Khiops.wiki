@@ -13,6 +13,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
       - Khiops PDF Docs
       - Java JRE installer
       - MS MPI installer
+  - [ ] Update the windows assets tag/version on the windows installer action (pack-nsis.yml)
   - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
   - [ ] Once the PR is approved, merge it into the `dev-v10` branch
@@ -241,6 +242,7 @@ OS:
       - Khiops PDF Docs
       - Java JRE installer
       - MS MPI installer
+  - [ ] Update the windows assets tag/version on the windows installer action (pack-nsis.yml)
   - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header
     file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
