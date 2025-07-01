@@ -42,8 +42,6 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Make sure the Conda packages `x.y.z` have been pushed to the `khiops-dev` Conda channel
-  - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops` as release channel
-  - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`), sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
@@ -231,8 +229,7 @@ OS:
 # Release Checklist Code
 ```md
 - **Preparation**
-  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch;
-    check out the `prepare-release-x.y.z` branch
+  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch; check out the `prepare-release-x.y.z` branch
   - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
@@ -243,12 +240,10 @@ OS:
       - Java JRE installer
       - MS MPI installer
   - [ ] Update the windows assets tag/version on the windows installer action (pack-nsis.yml)
-  - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header
-    file
+  - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
   - [ ] Once the PR is approved, merge it into the `dev-v10` branch
-  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch
-    (see [Versioning][versioning])
+  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch (see [Versioning][versioning])
     - Example: `git tag 10.2.1-a.1 dev-v10`
 - **Full Test Loop**
   - [ ] Push the `x.y.z-(a|b|rc).w` pre-release tag
@@ -273,13 +268,9 @@ OS:
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Make sure the Conda packages `x.y.z` have been pushed to the `khiops-dev` Conda channel
-  - [ ] Manually launch the `conda.yml` workflow on the `x.y.z` tag, while selecting `khiops`
-    as release channel
-  - [ ] Sign the Windows binaries, recreate the Windows package (see `packaging/windows/nsis/README.md`),
-    sign it and replace it in the release
   - [ ] Set release as "latest"; unset its "pre-release" status
-  - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created.
-  - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`)
+  - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
+  - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
