@@ -8,7 +8,7 @@ If you can't find the packages for your operating system in the [releases][relea
 
 1. Clone the Khiops repository and switch to a tag
 > [!CAUTION]
-> It is safer to switch to a tag that corresponds to a release. This ensures that you are not using an unstable branch.
+> It is safer to switch to a tag that corresponds to the [latest release][latest-release]. This ensures that you are not using an unstable branch.
 2. Build Khiops with CMake:
 	```bash
 	cd khiops
@@ -21,3 +21,6 @@ If you can't find the packages for your operating system in the [releases][relea
  	# Use DEB or RPM generator
  	cpack -G DEB 
  	```
+[latest-release]:github.com/KhiopsML/khiops/releases/latest
+[system-requirements]:https://github.com/KhiopsML/khiops/wiki/Setting-Up-the-Development-Environment#system-requirements
+[releases-page]:[https://github.com/KhiopsML/khiops/releases]
