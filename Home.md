@@ -21,6 +21,6 @@ If you can't find the packages for your operating system in the [releases][relea
  	# Use DEB or RPM generator
  	cpack -G DEB 
  	```
-[latest-release]:github.com/KhiopsML/khiops/releases/latest
+[latest-release]:https://github.com/KhiopsML/khiops/releases/latest
 [system-requirements]:https://github.com/KhiopsML/khiops/wiki/Setting-Up-the-Development-Environment#system-requirements
 [releases-page]:[https://github.com/KhiopsML/khiops/releases]
