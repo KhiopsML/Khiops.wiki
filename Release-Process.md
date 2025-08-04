@@ -37,6 +37,9 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
       - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
+  - [ ] Sign windows installer: 
+      - Run the [Windows installer workflow][win-installer-wf] from the tag, checking the 'Sign installer and binaries' box. 
+      - It will replace the windows installer in the release with a signed one.
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
@@ -66,6 +69,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
 [pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
 [versioning]: https://github.com/KhiopsML/khiops/wiki/Release-Process#versioning
 [win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
+[win-installer-wf]: https://github.com/KhiopsML/khiops/actions/workflows/pack-nsis.yml
 
 # Versioning
 
@@ -263,6 +267,9 @@ OS:
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
       - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
+  - [ ] Sign windows installer: 
+      - Run the [Windows installer workflow][win-installer-wf] from the tag, checking the 'Sign installer and binaries' box. 
+      - It will replace the windows installer in the release with a signed one.
   - [ ] Copy and paste the release notes from `packaging/common/khiops/WHATSNEW.txt` to in the new
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
@@ -285,6 +292,13 @@ OS:
     - Locally execute `git push`
     - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
     merging"
+[branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
+[khiops-releases]: https://github.com/KhiopsML/khiops/releases
+[manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
+[pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
+[versioning]: https://github.com/KhiopsML/khiops/wiki/Release-Process#versioning
+[win-install-assets]: https://github.com/khiopsml/khiops-win-install-assets
+[win-installer-wf]: https://github.com/KhiopsML/khiops/actions/workflows/pack-nsis.yml
 ```
 
 
