@@ -44,7 +44,18 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
-  - [ ] Make sure the Conda packages `x.y.z` have been pushed to the `khiops-dev` Conda channel
+  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel:
+    - [ ] Create a _personal_ fork of the GitHub repository `https://github.com/conda-forge/khiops-binaries-feedstock`;
+    - [ ] Create new branch `update-version-to-x-y-z` on the `khiops-binaries-feedstock` personal fork
+    - [ ] Update the following fields in a new branch in the `khiops-binaries-feedstock/recipe/meta.yaml` file:
+      - `khiops_version`, to `x.y.z`
+      - `source: sha256`, to the result of running the `sha256` command on the sources tarball of the GitHub release associated to the `x.y.z`tag:
+         ```bash
+         curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
+         ```
+    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for releases *and official beta releases*) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
+    - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
+    - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
