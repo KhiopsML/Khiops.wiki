@@ -53,7 +53,7 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
          ```bash
          curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
          ```
-    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for releases *and official beta releases*) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
+    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
     - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
     - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
   - [ ] Set release as "latest"; unset its "pre-release" status
@@ -294,7 +294,7 @@ OS:
          ```bash
          curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
          ```
-    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for releases *and official beta releases*) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
+    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
     - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
     - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
   - [ ] Set release as "latest"; unset its "pre-release" status
