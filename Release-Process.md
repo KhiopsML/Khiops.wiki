@@ -8,8 +8,6 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
     - Update the versions of all assets that require an update, namely:
-      - Khiops Visualization
-      - Khiops Covisualization
       - Khiops PDF Docs
       - Java JRE installer
       - MS MPI installer
