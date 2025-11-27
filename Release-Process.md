@@ -247,8 +247,6 @@ OS:
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
     - Update the versions of all assets that require an update, namely:
-      - Khiops Visualization
-      - Khiops Covisualization
       - Khiops PDF Docs
       - Java JRE installer
       - MS MPI installer
@@ -312,6 +310,7 @@ OS:
     - Locally execute `git push`
     - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
     merging"
+
 [branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
