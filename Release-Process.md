@@ -198,9 +198,9 @@ OS:
 - Ubuntu 20.04
 - Ubuntu 22.04
 - Ubuntu 24.04
-- Debian 10
 - Debian 11
 - Debian 12
+- Debian 13
 - Rocky Linux 8
 - Rocky Linux 9
 
