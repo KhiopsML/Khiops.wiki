@@ -45,12 +45,12 @@ git push --force             # required to force the update of the central repo 
 #### Rebasing a branch
 You may want to refresh a branch if its origin has been updated since the branch was developed.
 You thus need to _rebase_ your branch `branch-name` on `main` to get the last version of the source
-- refresh the local repo on _dev_
+- refresh the local repo on _main_
 ```bash
 git switch main
 git pull
 ```
-- take into account the last commit of _dev_
+- take into account the last commit of _main_
 ```bash
 git switch branch-name
 git rebase main
