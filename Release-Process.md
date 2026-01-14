@@ -60,18 +60,6 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
 
-- **Final Git Manipulations**
-  - Update the `main` branch
-  - [ ] Make the `dev-v10` (or `dev`) branch point to `main`
-    - Locally execute `git fetch`, then `git switch main`, `git switch dev-v10` (or `git switch dev`) and
-    `git reset --hard main`
-    - In the repository's [branch protecting settings][branch-settings] remove temporarily "Require a pull
-    request before merging"
-    - Locally execute `git push`
-    - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
-    merging"
-
-[branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
 [pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
@@ -241,7 +229,7 @@ OS:
 # Release Checklist Code
 ```md
 - **Preparation**
-  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch; check out the `prepare-release-x.y.z` branch
+  - [ ] Create a `prepare-release-x.y.z` branch, based on the `main` (or `main-v10`) branch; check out the `prepare-release-x.y.z` branch
   - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
@@ -252,9 +240,9 @@ OS:
   - [ ] Update the windows assets tag/version on the windows installer action (pack-nsis.yml)
   - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
-  - [ ] Once the PR is approved, merge it into the `dev-v10` branch
-  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch (see [Versioning][versioning])
-    - Example: `git tag 10.2.1-a.1 dev-v10`
+  - [ ] Once the PR is approved, merge it into the `main` branch
+  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `main` branch (see [Versioning][versioning])
+    - Example: `git tag 10.2.1-a.1 main`
 - **Full Test Loop**
   - [ ] Push the `x.y.z-(a|b|rc).w` pre-release tag
     - Example: `git push origin tag 10.2.1-a.1`
@@ -267,7 +255,6 @@ OS:
 
 - **Finalize the Release**
   - [ ] Update `src/Learning/KWUtils/KWKhiopsVersion.h` to the final release tag x.y.z
-  - [ ] Merge `dev-v10` (or `dev`) into `main` (via PR)
   - [ ] Create the final release tag (see also [Versioning][versioning]):
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
@@ -299,18 +286,6 @@ OS:
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
 
-- **Final Git Manipulations**
-  - Update the `main` branch
-  - [ ] Make the `dev-v10` (or `dev`) branch point to `main`
-    - Locally execute `git fetch`, then `git switch main`, `git switch dev-v10` (or `git switch dev`) and
-    `git reset --hard main`
-    - In the repository's [branch protecting settings][branch-settings] remove temporarily "Require a pull
-    request before merging"
-    - Locally execute `git push`
-    - Restore in the  [branch protecting settings][branch-settings] "Require a pull request before
-    merging"
-
-[branch-settings]: https://github.com/KhiopsML/khiops/settings/branches
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
 [pdf-docs]: https://github.com/khiopsml/khiops-pdf-docs
