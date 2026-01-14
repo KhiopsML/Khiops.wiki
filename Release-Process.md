@@ -3,7 +3,7 @@
 _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Release-Process#release-checklist-code) of this page you'll find the markdown source of this checklist to paste it in a release issue_
 
 - **Preparation**
-  - [ ] Create a `prepare-release-x.y.z` branch, based on the `dev-v10` (or `dev`) branch; check out the `prepare-release-x.y.z` branch
+  - [ ] Create a `prepare-release-x.y.z` branch, based on the `main` (or `main-v10`) branch; check out the `prepare-release-x.y.z` branch
   - [ ] Update the `README.txt` and `WHATSNEW.txt` in the `packaging/common/khiops` directory
   - [ ] Update the [PDF documentation][pdf-docs]
   - [ ] Update the technical repository [khiops-win-install-assets][win-install-assets]
@@ -14,9 +14,9 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Update the windows assets tag/version on the windows installer action (pack-nsis.yml)
   - [ ] Update Khiops version to `x.y.z-(a|b|rc).w` in the `src/Learning/KWUtils/KWKhiopsVersion.h` header file
   - [ ] Create PR on the `prepare-release-x.y.z` branch and have it reviewed
-  - [ ] Once the PR is approved, merge it into the `dev-v10` branch
-  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `dev-v10` (or `dev`) branch (see [Versioning][versioning])
-    - Example: `git tag 10.2.1-a.1 dev-v10`
+  - [ ] Once the PR is approved, merge it into the `main` branch
+  - [ ] Create the `x.y.z-(a|b|rc).w` pre-release tag on the `main` branch (see [Versioning][versioning])
+    - Example: `git tag 10.2.1-a.1 main`
 - **Full Test Loop**
   - [ ] Push the `x.y.z-(a|b|rc).w` pre-release tag
     - Example: `git push origin tag 10.2.1-a.1`
@@ -29,7 +29,6 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
 
 - **Finalize the Release**
   - [ ] Update `src/Learning/KWUtils/KWKhiopsVersion.h` to the final release tag x.y.z
-  - [ ] Merge `dev-v10` (or `dev`) into `main` (via PR)
   - [ ] Create the final release tag (see also [Versioning][versioning]):
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
