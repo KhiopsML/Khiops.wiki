@@ -13,7 +13,7 @@ The following schema shows the idea of the structure
  merged-feat     *--*--*  /
                 /       \/
  main          *---------*
-                \ v10.1.0 \ v10.2.0
+                \ 11.0.0 \ 11.0.1
 
 ```
 # Typical workflow on Github
