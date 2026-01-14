@@ -184,8 +184,8 @@ git log --oneline
 # Once found
 git rebase -i <HASH>
 
-# Alternatively you can take `dev` as your root commit
-git rebase -i dev
+# Alternatively you can take `main` as your root commit
+git rebase -i main
 ```
 
 **Warning: Do not rebase to a commit before the branching point of your branch**
