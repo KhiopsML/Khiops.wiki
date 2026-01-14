@@ -101,7 +101,7 @@ Enablers should use the Khiops version as an anchor and add a suffix to build th
 The driver version starts with the version of the driver API. API version 0 is defined by Khiops 10.0.0 in the file [SystemFileDriver.h](https://github.com/KhiopsML/khiops/blob/10.0.0/src/Norm/base/SystemFileDriver.h).
 
 ## Git Tags
-Tags for releases are only on the `main` branch. Tags for pre-release may go in `dev` and ocasionally in a feature branch.
+Tags for releases are only on the `main` branch. Tags for pre-release may ocasionally go in a feature branch.
 Currently, they trigger the creation of an entry in the "Releases" section of the GitHub repository. This entry contain all linux and windows packages. If some of them do not pass the end-to-end tests they should be removed from a final release.
 
 Avoid deleting tags that are not alpha releases, as downstream packages (eg. `khiops-python`) may depend on them.
