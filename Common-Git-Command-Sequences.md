@@ -248,38 +248,38 @@ commits into a single one by applying to the base commit the subsequent ones.
 You then may update the central repo with a `git push --force`.
 
 
-### Merging to `dev`
+### Merging to `main`
 
 #### Creating Pull Requests
 You may create a pull request for your feature branch once it has at least a commit. This may be
 useful to trigger basic tests while you are in a WIP state.
 
 However, the pull request will not be ready to be merge until:
-- Your feature branch is rebased to the latest version of `dev` (see below)
+- Your feature branch is rebased to the latest version of `main` (see below)
 - The CICD tests and checks are OK (green)
 - For major changes or new features the `LearningTest` end-to-end tests to pass
 
 
 When you finish your work in a feature branch a pull request is necessary to 
 Prerequistes:
-- first, rebase your branch `branch` on `dev` to get the last version of the source
+- first, rebase your branch `branch` on `main` to get the last version of the source
 - tests on the standard family will be carried out automatically using CICD
 
 
 
-#### Rebasing to `dev`
-Before merging a feature branch to `dev` it is necessary that the feature branch is rebased to
-`dev`. This is to resolve potential conflicts _before_ merging and having a more linear commit
+#### Rebasing to `main`
+Before merging a feature branch to `main` it is necessary that the feature branch is rebased to
+`main`. This is to resolve potential conflicts _before_ merging and having a more linear commit
 history.
 
 ```bash
-# Update `dev` branch
-git switch dev
+# Update `main` branch
+git switch main
 git pull
 
 # Rebase your branch
 git switch branch-name
-git rebase dev
+git rebase main
 ```
 
 In case of conflicts the rebase will stop and ask for a resolution. `git status` will show which
