@@ -1,12 +1,8 @@
 Khiops with its graphical user interface is not available on macOS. 
 You can still launch it with docker. To do this, you first need to install:
-- brew
-- Colima: It is an alternative to Docker Desktop. 
-```bash
-# Install Colima and the Docker CLI using Homebrew
-brew install colima docker
-```
-- XQuartz: It is an X Windows System. It is mandatory to display the khiops GUI.
+- [brew:](https://brew.sh) a package manager for macOS
+- [Colima:](https://github.com/abiosoft/colima) an alternative to Docker Desktop. 
+- [XQuartz:](https://www.xquartz.org) an X Windows System. It is mandatory to display the khiops GUI.
 
 The following commands will launch Khiops:
 ```bash
@@ -19,4 +15,5 @@ colima start
 docker run -ti -e DISPLAY=host.docker.internal:0 -v /tmp/.X11-unix:/tmp/.X11-unix -v $HOME:/local khiopsml/khiops-desktop:11 khiops
 # After Docker session is finished, secure access to the host's X server again
 xhost -
-``
+```
+⚠️  There is a problem with the log window; it is completely black; simply resize it to make it normal.
