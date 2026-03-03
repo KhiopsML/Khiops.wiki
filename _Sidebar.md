@@ -6,6 +6,6 @@
 - [[Building Khiops|Building-Khiops]]
 - [[Coding Guidelines|Coding-Guidelines]]
 - [[Debugging and Testing|Debugging-and-testing]]
-- [[Unit tests|Unit-Tests]]
+- [[Unit Tests|Unit-Tests]]
 - [[Release Process|Release-Process]]
 - [[Manual Package Testing Protocol|Manual-Package-Testing-Protocol]]
