@@ -9,3 +9,4 @@
 - [[Unit Tests|Unit-Tests]]
 - [[Release Process|Release-Process]]
 - [[Manual Package Testing Protocol|Manual-Package-Testing-Protocol]]
+- [[Update copyright each new year|Update-copyright-in-all-files-each-new-year]]
