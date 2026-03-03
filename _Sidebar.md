@@ -7,3 +7,4 @@
 - [[Unit tests|Unit-Tests]]
 - [[Release Process|Release-Process]]
 - [[Coding Guidelines|Coding-Guidelines]]
+- [[Debugging and testing|Debugging-and-testing]]
