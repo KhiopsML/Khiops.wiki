@@ -1,5 +1,3 @@
-# Debugging and testing
-
 Prerequisite [set up your environment](wiki/Setting-Up-the-Development-Environment)
 
 ## Memory allocator
