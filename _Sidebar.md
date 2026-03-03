@@ -5,6 +5,7 @@
   - [[Git guide|Common Git Command Sequences]]
 - [[Building Khiops|Building-Khiops]]
 - [[Coding Guidelines|Coding-Guidelines]]
+- [[User Interface: Development and Usage|User-Interface-Development-and-Usage]]
 - [[Debugging and Testing|Debugging-and-testing]]
 - [[Unit Tests|Unit-Tests]]
 - [[Release Process|Release-Process]]
