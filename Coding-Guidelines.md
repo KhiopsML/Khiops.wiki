@@ -389,7 +389,7 @@ process.
 **DO** follow the [programming by contract
 paradigm](https://en.wikipedia.org/wiki/Design_by_contract).
 
-To this end, then `Norm` library provides assertion macros to test the state of the program.
+To this end, the `Norm` library provides assertion macros to test the state of the program.
 For example:
 ```c++
 assert(oInstance != NULL)
@@ -397,19 +397,28 @@ assert(oInstance != NULL)
 will make the program exit abruptly if `oInstance` is a `NULL` pointer.
 
 `Norm` provides the following macros:
-- `assert`: Generic assertion to be used anywhere in the code
 - `require`: Asserts a method pre-condition (must be put after variable declarations)
 - `ensure`: Assert a method post-condition (must be put before the `return` statement)
-- `check`: Specifalisation of assert, to check that a pointer if not NULL (`check(oInstance )` is equivalent to `assert(oInstance != NULL)`)
+- `assert`: Generic assertion to be used anywhere in the code
+- `check`: Specialisation of assert, to check that a pointer if not NULL (`check(oInstance )` is equivalent to `assert(oInstance != NULL)`)
 - `cast`: Cast of a sub-class of Object, with a cast control in debug mode (example: `myObject = cast(MyClass*, oInstance)`)
+
+Do not hesitate to add assertions to make explicit hypotheses on the state of the program as they
+can be seen as *executable comments* that enhance code clarity and robustness.
 
 Note that while semantically different, the mechanism of each assertion on failure is the same: exit
 abruptly the program.
 
-Do not hesitate to add assertions to make explicit hypotheses on the state of the program as they
-can be seen as *executable comments*.
+While the semantics differ, all assertions share the same failure mechanism: they cause an abrupt program termination.
 
-Example
+#### Debugging Assertion Failures
+
+To debug an assertion failure, set a breakpoint in the `GlobalExit()` function (located in `src/Norm.base/Standard.cpp`), which is the only call to the `exit` function within the Khiops libraries.
+
+With your IDE in debug mode, execution will halt at the instruction responsible for the assertion failure, allowing you to examine the full call stack and identify the cause.
+
+
+#### Example
 ```c++
 // Divides two positive numbers
 int SomeClass::SlowDivide(int nDividend, int nDivisor) const
@@ -442,9 +451,7 @@ int SomeClass::SlowDivide(int nDividend, int nDivisor) const
     }
 
     ensure(nResult * nDivisor + nRemainder == nDividend);  // Assert the results post-condition
-
     return nResult;
-
 }
 ```
 
