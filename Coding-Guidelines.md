@@ -7,6 +7,7 @@
   - [Comments and Documentation](#comments-and-documentation)
   - [Names](#names)
   - [Variable Name Prefixes](#variable-name-prefixes)
+  - [Class Methods and Best Practices](#class-methods-and-best-practices)
   - [Braces](#braces)
   - [Header File Structure](#header-file-structure)
   - [Class Declaration Structure](#class-declaration-structure)
@@ -155,6 +156,47 @@ Vectors:
 ##### Exceptions
 You may name `int` with single letter names such as `i`, `j` and `k` when they are iteration
 indices.
+
+## Class Methods and Best Practices
+
+This section outlines recommended practices for implementing standard features within classes, ensuring consistency, maintainability, and clarity in the codebase.
+
+- Each class should have only one constructor, which must not take any parameters.
+
+- Getters and Setters for Attributes
+  - Attributes of a class should never be accessed directly.  
+  - Use getter methods (e.g., `const ALString& GetName() const`) and setter methods (e.g., `void SetName(const ALString& sValue)`).
+
+- Dynamic Constructor for Factory Pattern
+  - Use the declaration: `MyFactoryClass* Create() const;`  
+  - Implementation involves calling the constructor of the class or subclass.
+
+- Object Duplication  
+  `MyClass* Clone() const;`
+
+- Copy from Another Object  
+  `void CopyFrom(const MyClass* mcSource);`
+
+- Comparison with Another Object  
+  `int Compare(const MyClass mcOther) const;`
+
+- Import from an Object of Another Class (Source)  
+  `void ImportTargetClass(const SourceClass* scSource);`
+
+- Export to an Object of Another Class (Target)  
+  `void ExportTargetClass(TargetClass* tcTarget) const;`
+
+- Object Integrity Check  
+  - Override the methods `boolean Check() const` and `GetObjectLabel` from `Object`.  
+
+- Error Management  
+  - Override the methods `GetClassLabel` and `GetObjectLabel` from `Object`.  
+  - Use methods like `AddError`, `AddWarning`, etc., for error handling.
+
+- Memory Usage Calculation  
+  `longint GetUsedMemory() const;`  
+  - For containers, to account for contained objects:    
+  `longint GetOverallUsedMemory() const;`
 
 ## Braces
 **DO** use the *Allman* style for braces in blocks of code:
