@@ -25,6 +25,7 @@
   - [C API](#c-api)
   - [C++ Templates](#c-templates)
   - [C++ Exceptions](#c-exceptions)
+  - [Multi-threading](#multi-threading)
   - [Third party libraries](#third-party-libraries)
 
 <!--TOC-->
