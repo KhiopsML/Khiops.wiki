@@ -168,20 +168,31 @@ inline int MyClass::SomeHeavilyUsedAccessor()
 ```
 
 ## Class Declaration Structure
-Class **MUST** be declared in a header files. A comment banner **MUST** precede them explaining
-their purpose. A class declaration **MUST** contain the following sections (in this order):
-- Public interface (`public` section)
-    - Constructor and destructor declarations
-    - Public method declaration
-- Implementation (`protected` section)
-    - Banner
-    - Protected methods
-    - Parameters
-    - State variables/objects
 
-Constraints:
-- **DO NOT** use `private` sections
-- **DO NOT** put method implementations in the class declaration
+Classes **MUST** be declared in header files. A comment banner **MUST** precede each class declaration to explain its purpose. 
+
+A class declaration **MUST** include the following sections **in this order**:
+
+- **Public Interface (`public` section)**  
+  - Located at the beginning of the class declaration  
+  - Contains constructor and destructor declarations  
+  - Contains public method declarations  
+
+- **Implementation (`protected` section)**  
+  - Placed after all public declarations  
+  - Marked with a banner to clearly identify the implementation section:  
+    ```cpp
+    /////////////////////////////  
+    //// Implementation  
+    protected:
+    ```  
+  - Contains protected methods  
+  - Parameters  
+  - State variables and objects  
+
+### Constraints:
+- **DO NOT** use `private` sections  
+- **DO NOT** include method implementations within the class declaration
 
 Example:
 
