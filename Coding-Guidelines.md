@@ -149,7 +149,7 @@ Vectors:
   - `cv` for `CharVector` class
   - `sv` for `StringVector` class
   - `iv` for `IntVector` class
-  - `lv` for `LongVector` class
+  - `lv` for `LongintVector` class
   - `dv` for `DoubleVector` class
   - `liv` for `LoadIndexVector` class (rare)
 
@@ -457,6 +457,11 @@ When in doubt **DO NOT** inline.
 
 ## C++ Exceptions
 **DO NOT** use.
+
+## Multi-threading
+**DO NOT** use.
+
+Parallelization is managed using the `Parallel` library (based oin MPI)
 
 ## C API
 **DO NOT** use.
