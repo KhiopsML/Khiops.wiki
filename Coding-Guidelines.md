@@ -462,7 +462,7 @@ When in doubt **DO NOT** inline.
 ## Multi-threading
 **DO NOT** use.
 
-Parallelization is managed using the `Parallel` library (based oin MPI)
+Parallelization is managed using the `Parallel` library (based on MPI).
 
 ## C API
 **DO NOT** use.
