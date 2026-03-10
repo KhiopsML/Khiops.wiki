@@ -26,4 +26,59 @@ xhost -
 ## About colima configuration
 Starting Colima without specifying any parameters creates a VM with 2 CPUs, 2 GiB of memory, and 100 GiB of storage. To improve Khiops's performance, you should adjust these values according to your machine's configuration. For example, the command `colima start --cpu 4 --memory 8 --disk 2` will launch a VM with 4 CPUs, 8 GiB of memory, and 2 GiB of storage. This is more convenient for Khiops, as the size of the memory and the number of CPUs significantly impact its performance. Khiops can run in parallel with at least 3 CPUs. Furthermore, there is no need for a large hard drive as Khiops will use the machine's hard drive.
 
+## Launch Khiops with a script
 
+To launch Khiops with one command, you can copy the following lines in a file named "khiops":
+```bash
+#!/bin/bash
+
+set -e
+
+# Check if Colima is installed
+if ! command -v colima &> /dev/null; then
+	echo "Error: Colima is not installed. Please install it with: brew install colima"
+	exit 1
+fi
+
+# Check dependencies
+if ! command -v xhost &> /dev/null; then
+	echo "Error: XQuartz is not installed. Please install it with: brew install xquartz"
+	exit 1
+fi
+
+# Start XQuartz if not already running
+if ! pgrep -q Xquartz; then
+	echo "Error: XQuartz is not running. Please start it manually."
+fi
+
+# If not already started, start Colima
+if ! colima status &> /dev/null; then
+	echo "Starting Colima..."
+	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 2
+fi
+
+CPU_NUMBER=$(sysctl -n hw.ncpu)
+echo "Allocating $CPU_NUMBER CPU cores to Khiops."
+MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
+echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
+
+# Allow all connections to X11
+xhost + &> /dev/null
+
+# Run Khiops in Docker using host.docker.internal to reach the Mac's X11 bridge
+echo "Starting Khiops in Docker..."
+docker run -ti \
+	-e DISPLAY=host.docker.internal:0 \
+	-v /tmp/.X11-unix:/tmp/.X11-unix \
+	-v "$HOME":/local \
+	khiopsml/khiops-desktop:11 khiops
+
+# Revoke access to X11 after Khiops exits
+xhost - &> /dev/null
+```
+Then add execute permission to the file and move it to `/usr/bin`:
+```bash
+sudo chmod +x khiops
+mv khiops /usr/bin
+```
+That's all, now you can launch Khiops by typing 'khiops' into a terminal.
