@@ -58,13 +58,12 @@ if ! pgrep -q Xquartz; then
 	echo "Error: XQuartz is not running. Please start it manually."
 fi
 
-CPU_NUMBER=$(sysctl -n hw.ncpu)
-echo "Allocating $CPU_NUMBER CPU cores to Khiops."
-MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
-echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
-
 # If not already started, start Colima
 if ! colima status &> /dev/null; then
+	CPU_NUMBER=$(sysctl -n hw.ncpu)
+	echo "Allocating $CPU_NUMBER CPU cores to Khiops."
+	MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
+	echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
 	echo "Starting Colima..."
 	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 1
 fi
@@ -72,14 +71,15 @@ fi
 # Allow all connections to X11
 xhost + &> /dev/null
 
-# Run Khiops in Docker using host.docker.internal to reach the Mac's X11 bridge
+# Run Khiops in Docker using the khiops-desktop image, mounting the home directory and temporary directory, 
+# and setting the DISPLAY environment variable to allow GUI applications to connect to the X server on the host machine. 
 docker run \
 	-e DISPLAY=host.docker.internal:0 \
 	-e KHIOPS_TMP_DIR=/macos-tmp \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	-v "$HOME":/macos-home \
 	-v "$TMPDIR":/macos-tmp \
-	khiopsml/khiops-desktop:11 bash -c "cd /macos-home && khiops"
+	khiopsml/khiops-desktop:11 bash -c "cd /macos-home && khiops" 
 
 # Revoke access to X11 after Khiops exits
 xhost - &> /dev/null
