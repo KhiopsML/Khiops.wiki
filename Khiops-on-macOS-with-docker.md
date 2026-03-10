@@ -84,9 +84,8 @@ docker run \
 # Revoke access to X11 after Khiops exits
 xhost - &> /dev/null
 ```
-Then add execute permission to the file and move it to `/usr/bin`:
+Then add execute permission to the file:
 ```bash
 sudo chmod +x khiops
-sudo mv khiops /opt/local/bin/
 ```
-That's all, now you can launch Khiops by typing 'khiops' into a terminal.
+You can run Khiops directly by double-clicking on the file.
