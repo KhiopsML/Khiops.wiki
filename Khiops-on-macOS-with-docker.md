@@ -10,14 +10,21 @@ The following commands will launch Khiops:
 xhost +
 
 # Start Colima with a configuration suitable for Khiops: 4 CPUs, 8GiB memory and 2GiB disk
-colima start --cpu 4 --memory 8 --disk 2
+colima start --cpu 4 --memory 8 --disk 1
 
 # Or start Colima with default settings (2 CPUs, 2GiB memory and 100GiB storage)
 # colima start
 
 # Run Khiops in a docker container and display graphics windows on the host computer
-# The $HOME directory is accessible to Khiops on the /data directory
-docker run -ti -e DISPLAY=host.docker.internal:0 -v /tmp/.X11-unix:/tmp/.X11-unix -v $HOME:/local khiopsml/khiops-desktop:11 khiops
+# The $HOME directory is accessible to Khiops on the /macos-home directory
+# Khiops uses the host's temporary directory as the temporary directory 
+docker run -ti \
+    -e DISPLAY=host.docker.internal:0 \
+    -e KHIOPS_TMP_DIR=/macos-tmp \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v "$TMPDIR":/macos-tmp \ 
+    -v $HOME:/macos-home khiopsml/khiops-desktop:11 khiops
+
 # After Docker session is finished, secure access to the host's X server again
 xhost -
 ```
@@ -59,19 +66,20 @@ echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
 # If not already started, start Colima
 if ! colima status &> /dev/null; then
 	echo "Starting Colima..."
-	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 2
+	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 1
 fi
 
 # Allow all connections to X11
 xhost + &> /dev/null
 
 # Run Khiops in Docker using host.docker.internal to reach the Mac's X11 bridge
-echo "Starting Khiops in Docker..."
-docker run -ti \
+docker run \
 	-e DISPLAY=host.docker.internal:0 \
+	-e KHIOPS_TMP_DIR=/macos-tmp \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
-	-v "$HOME":/local \
-	khiopsml/khiops-desktop:11 khiops
+	-v "$HOME":/macos-home \
+	-v "$TMPDIR":/macos-tmp \
+	khiopsml/khiops-desktop:11 bash -c "cd /macos-home && khiops"
 
 # Revoke access to X11 after Khiops exits
 xhost - &> /dev/null
