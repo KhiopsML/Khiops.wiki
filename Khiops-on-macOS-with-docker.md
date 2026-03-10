@@ -51,16 +51,16 @@ if ! pgrep -q Xquartz; then
 	echo "Error: XQuartz is not running. Please start it manually."
 fi
 
+CPU_NUMBER=$(sysctl -n hw.ncpu)
+echo "Allocating $CPU_NUMBER CPU cores to Khiops."
+MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
+echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
+
 # If not already started, start Colima
 if ! colima status &> /dev/null; then
 	echo "Starting Colima..."
 	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 2
 fi
-
-CPU_NUMBER=$(sysctl -n hw.ncpu)
-echo "Allocating $CPU_NUMBER CPU cores to Khiops."
-MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
-echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
 
 # Allow all connections to X11
 xhost + &> /dev/null
@@ -79,6 +79,6 @@ xhost - &> /dev/null
 Then add execute permission to the file and move it to `/usr/bin`:
 ```bash
 sudo chmod +x khiops
-mv khiops /usr/bin
+sudo mv khiops /opt/local/bin/
 ```
 That's all, now you can launch Khiops by typing 'khiops' into a terminal.
