@@ -28,14 +28,14 @@ if ! pgrep -q Xquartz; then
 fi
 
 # If not already started, start Colima with the number of CPU cores and memory size of the host machine, 
-# and a disk size of 1 GB (Khiops will not use the container's disk.).
+# and a disk size of 3 GB (Khiops will not use the container's disk.).
 if ! colima status &> /dev/null; then
 	CPU_NUMBER=$(sysctl -n hw.ncpu)
 	echo "Allocating $CPU_NUMBER CPU cores to Khiops."
 	MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
 	echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
 	echo "Starting Colima..."
-	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 1
+	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 3
 fi
 
 # Allow all connections from localhost to X11
