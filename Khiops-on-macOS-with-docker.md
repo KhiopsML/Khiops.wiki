@@ -48,7 +48,7 @@ docker run \
 	-e KHIOPS_TMP_DIR=/macos-tmp \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	-v "$HOME":/macos-home \
-	-v "$TMPDIR":/macos-tmp \
+	-v /tmp:/macos-tmp \
 	khiopsml/khiops-desktop:11 bash -c "cd /macos-home && khiops" 
 
 # Revoke access to X11 after Khiops exits
