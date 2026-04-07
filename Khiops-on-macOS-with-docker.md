@@ -35,7 +35,7 @@ if ! colima status &> /dev/null; then
 	MEMORY_SIZE=$(sysctl -n hw.memsize | awk '{printf "%.0f", $1 / 1024 / 1024 / 1024}')
 	echo "Allocating $MEMORY_SIZE GB of memory to Khiops."
 	echo "Starting Colima..."
-	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 3
+	colima start --cpu $CPU_NUMBER --memory $MEMORY_SIZE --disk 5
 fi
 
 # Allow all connections from localhost to X11
