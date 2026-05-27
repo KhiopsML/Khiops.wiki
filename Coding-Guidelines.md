@@ -198,6 +198,22 @@ This section outlines recommended practices for implementing standard features w
   `longint GetUsedMemory() const;`  
   - For containers, to account for contained objects:    
   `longint GetOverallUsedMemory() const;`
+- Tracing pattern
+  This pattern allows to diagnose bugs in complex code by setting `bTrace = true` temporarily:
+```cpp
+SomeClass::SomeMethod()
+{
+    const boolean bTrace = false;
+    // <some code>
+
+    if (bTrace)
+    {
+        cout << "Some trace information" << endl;
+        // ...
+    }
+}
+```
+
 
 ## Braces
 **DO** use the *Allman* style for braces in blocks of code:
