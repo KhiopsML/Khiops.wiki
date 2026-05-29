@@ -8,6 +8,7 @@
   - [Names](#names)
   - [Variable Name Prefixes](#variable-name-prefixes)
   - [Class Methods and Best Practices](#class-methods-and-best-practices)
+  - [Trace](#trace)
   - [Braces](#braces)
   - [Header File Structure](#header-file-structure)
   - [Class Declaration Structure](#class-declaration-structure)
@@ -198,8 +199,12 @@ This section outlines recommended practices for implementing standard features w
   `longint GetUsedMemory() const;`  
   - For containers, to account for contained objects:    
   `longint GetOverallUsedMemory() const;`
-- Tracing pattern
-  This pattern allows to diagnose bugs in complex code by setting `bTrace = true` temporarily:
+
+## Trace
+
+Trace allows diagnosing bugs in complex code by temporarily setting `bTrace = true`.
+
+Use the `const boolean bTrace` pattern to enable compiler optimizations:
 ```cpp
 SomeClass::SomeMethod()
 {
@@ -214,6 +219,23 @@ SomeClass::SomeMethod()
 }
 ```
 
+In case a specific test conditions the trace, use a nested block to avoid compiler warnings:
+```cpp
+if (bTrace)
+{
+    if (bOk)
+    {
+        cout << "Some trace information when the result is correct" << endl;
+        // ...
+    }
+}
+```
+
+For multiple types of trace, use specific suffixes:
+```cpp
+const boolean bTraceResults = false;
+const boolean bTraceDetails = false;
+```
 
 ## Braces
 **DO** use the *Allman* style for braces in blocks of code:
