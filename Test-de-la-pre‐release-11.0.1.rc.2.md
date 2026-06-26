@@ -31,7 +31,7 @@ Il n'est donc plus nécessaire d'installer l'application Khiops séparément.
 Commande d'installation :
 
 ```bash
-pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple "khiops==11.0.1.0rc2"
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple "khiops[s3,gcs,azure]==11.0.1.0rc2"
 ```
 Les drivers ne sont pas installés automatiquement. Pour les ajouter :
 ```bash
