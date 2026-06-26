@@ -68,6 +68,6 @@ os     | pip | conda | standalone
 rocky  |     |       | ?
 ubuntu |     |       | ?
 mac    |  OK  |  OK    | /
-windows|  ?  |       | OK
+windows|  **KO**  |       | OK
 
 N'hésitez pas à vous manifester si vous pouvez tester quelque chose : il reste des cases vides dans la matrice.
