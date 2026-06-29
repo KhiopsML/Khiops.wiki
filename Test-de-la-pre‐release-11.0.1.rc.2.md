@@ -75,3 +75,5 @@ N'hésitez pas à vous manifester si vous pouvez tester quelque chose : il reste
 bilan provisoire:
 - problème d'installation avec pip sur windows en dehors d'un environnement. _En cours de fix_
 - problème d'installation avec conda sur windows. L'utilisateur n'a pas les droits d'utiliser conda.
+- issues sur la doc:
+  - https://github.com/KhiopsML/khiops-doc/issues/231
