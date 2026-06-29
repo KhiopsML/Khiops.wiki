@@ -66,7 +66,7 @@ Les test prévus sont notés par des "?". Je mettrai OK ou KO suivant le résult
 os     | pip | conda | standalone 
 --     | --  |--     |--
 rocky  |     |       | OK 9
-ubuntu |     |       | ?
+ubuntu |     |       | OK 26.04 arm & amd
 mac    |  OK  |  OK    | /
 windows|  **KO**  |       | OK
 
