@@ -31,18 +31,12 @@ Il n'est donc plus nécessaire d'installer l'application Khiops séparément.
 Commande d'installation :
 
 ```bash
-pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple "khiops[s3,gcs,azure]==11.0.1.0rc2"
-```
-Les drivers ne sont pas installés automatiquement. Pour les ajouter :
-```bash
-pip install -i https://test.pypi.org/simple/ khiops-driver-gcs
-pip install -i https://test.pypi.org/simple/ khiops-driver-s3
-pip install -i https://test.pypi.org/simple/ khiops-driver-azure
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple "khiops[s3,gcs,azure]==11.0.1.0rc3"
 ```
 
 ## conda
 ```bash
-conda install -c conda-forge/label/rc  khiops=11.0.1.0rc.2
+conda install -c conda-forge/label/rc  khiops=11.0.1.0rc.3
 ```
 les drivers :
 ```bash
