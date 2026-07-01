@@ -61,8 +61,8 @@ os     | pip | conda | standalone
 --     | --  |--     |--
 rocky  |     |       | OK 9
 ubuntu |     |       | OK 26.04 arm & amd
-mac    |  OK  |  OK    | /
-windows|  **KO**  |       | OK
+mac    |    |     | /
+windows|    |       | OK
 
 N'hésitez pas à vous manifester si vous pouvez tester quelque chose : il reste des cases vides dans la matrice.
 
