@@ -45,11 +45,12 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
   - [ ] Publish the pip packages on pypi with **signed** binaries:
-      - run the manual action "pip packaging, choose the current tag as input for `branch`, `testpypi` as `python repository` and check the box for `Sign Windows binaries ...`
+      - run the manual action "pip packaging, choose the current tag as input for `branch`, `pypi` as `python repository` and check the box for `Sign Windows binaries ...`
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
+  - [ ] Release enabler: `khiops-docker`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
 
@@ -277,11 +278,12 @@ OS:
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
   - [ ] Publish the pip packages on pypi with **signed** binaries:
-      - run the manual action "pip packaging, choose the current tag as input for `branch`, `testpypi` as `python repository` and check the box for `Sign Windows binaries ...`
+      - run the manual action "pip packaging, choose the current tag as input for `branch`, `pypi` as `python repository` and check the box for `Sign Windows binaries ...`
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
+  - [ ] Release enabler: `khiops-docker`
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
 
