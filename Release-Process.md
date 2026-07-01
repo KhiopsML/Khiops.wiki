@@ -46,6 +46,8 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
   - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
   - [ ] Publish the pip packages on pypi with **signed** binaries:
       - run the manual action "pip packaging, choose the current tag as input for `branch`, `pypi` as `python repository` and check the box for `Sign Windows binaries ...`
+  - [ ] Publish the pip packages on test.pypi to facilitate the downstream CI/CD processes for enabler packaging / delivery:
+      - run the manual action "pip packaging", choose the current tag as input for `branch`and `testpypi` as `python repository`.
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
@@ -257,7 +259,7 @@ OS:
     the CICD generated packages
   - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
   - [ ] Publish the pip packages on test.pypi:
-      - run the manual action "pip packaging, choose the current tag as input for `branch`and `testpypi` as `python repository`.
+      - run the manual action "pip packaging", choose the current tag as input for `branch`and `testpypi` as `python repository`.
   - [ ] Test the conda packages with the manual action `Test Conda Packages`.
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
@@ -278,7 +280,9 @@ OS:
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
   - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
   - [ ] Publish the pip packages on pypi with **signed** binaries:
-      - run the manual action "pip packaging, choose the current tag as input for `branch`, `pypi` as `python repository` and check the box for `Sign Windows binaries ...`
+      - run the manual action "pip packaging", choose the current tag as input for `branch`, `pypi` as `python repository` and check the box for `Sign Windows binaries ...`
+  - [ ] Publish the pip packages on test.pypi to facilitate the downstream CI/CD processes for enabler packaging / delivery:
+      - run the manual action "pip packaging", choose the current tag as input for `branch`and `testpypi` as `python repository`.
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
