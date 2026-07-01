@@ -22,7 +22,10 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-    - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
+  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
+  - [ ] Publish the pip packages on test.pypi:
+      - run the manual action "pip packaging, choose the current tag as input for `branch`and `testpypi` as `python repository`.
+  - [ ] Test the conda packages with the manual action `Test Conda Packages`.
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -33,7 +36,6 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-      - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
   - [ ] Sign windows installer: 
       - Run the [Windows installer workflow][win-installer-wf] from the tag, checking the 'Sign installer and binaries' box. 
       - It will replace the windows installer in the release with a signed one.
@@ -41,24 +43,28 @@ _Note: [At the bottom of this page](https://github.com/KhiopsML/khiops/wiki/Rele
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
-  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel:
-    - [ ] Create a _personal_ fork of the GitHub repository `https://github.com/conda-forge/khiops-binaries-feedstock`;
-    - [ ] Create new branch `update-version-to-x-y-z` on the `khiops-binaries-feedstock` personal fork
-    - [ ] Update the following fields in a new branch in the `khiops-binaries-feedstock/recipe/meta.yaml` file:
-      - `khiops_version`, to `x.y.z`
-      - `source: sha256`, to the result of running the `sha256` command on the sources tarball of the GitHub release associated to the `x.y.z`tag:
-         ```bash
-         curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
-         ```
-    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
-    - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
-    - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
+  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
+  - [ ] Publish the pip packages on pypi with **signed** binaries:
+      - run the manual action "pip packaging, choose the current tag as input for `branch`, `testpypi` as `python repository` and check the box for `Sign Windows binaries ...`
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
+
+#### Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel:
+  - [ ] Create a _personal_ fork of the GitHub repository `https://github.com/conda-forge/khiops-binaries-feedstock`;
+  - [ ] Create new branch `update-version-to-x-y-z` on the `khiops-binaries-feedstock` personal fork
+  - [ ] Update the following fields in a new branch in the `khiops-binaries-feedstock/recipe/meta.yaml` file:
+    - `khiops_version`, to `x.y.z`
+    - `source: sha256`, to the result of running the `sha256` command on the sources tarball of the GitHub release associated to the `x.y.z`tag:
+         ```bash
+         curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
+         ```
+    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
+    - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
+    - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
 
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
@@ -248,7 +254,10 @@ OS:
     - Example: `git push origin tag 10.2.1-a.1`
     - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-    - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with pre-release versions, e.g. `10.2.1a.1`
+  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
+  - [ ] Publish the pip packages on test.pypi:
+      - run the manual action "pip packaging, choose the current tag as input for `branch`and `testpypi` as `python repository`.
+  - [ ] Test the conda packages with the manual action `Test Conda Packages`.
   - [ ] Execute the end-to-end tests (aka. `LearningTest`) in all supported environments
     - If there are major issues, fix them (making issues, PRs) and go back to "Create pre-release tag..."
   - [ ] Execute the [manual tests for the GUI packages][manual-tests]
@@ -259,7 +268,6 @@ OS:
       - Tag the `main` branch (`git tag x.y.z main` then `git push origin tag x.y.z`)
       - This will create a pre-release entry in the [release section][khiops-releases] with all the
     the CICD generated packages
-      - This will push a set of Conda packages to the `khiops-dev` Conda channel, tagged with release versions, e.g. `x.y.z`
   - [ ] Sign windows installer: 
       - Run the [Windows installer workflow][win-installer-wf] from the tag, checking the 'Sign installer and binaries' box. 
       - It will replace the windows installer in the release with a signed one.
@@ -267,24 +275,28 @@ OS:
         [github release entry][khiops-releases]
   - [ ] Remove any packages that haven't been deemed to release
     - We create more packages than we release for testing purposes (viz. `kni-transfer`)
-  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel:
-    - [ ] Create a _personal_ fork of the GitHub repository `https://github.com/conda-forge/khiops-binaries-feedstock`;
-    - [ ] Create new branch `update-version-to-x-y-z` on the `khiops-binaries-feedstock` personal fork
-    - [ ] Update the following fields in a new branch in the `khiops-binaries-feedstock/recipe/meta.yaml` file:
-      - `khiops_version`, to `x.y.z`
-      - `source: sha256`, to the result of running the `sha256` command on the sources tarball of the GitHub release associated to the `x.y.z`tag:
-         ```bash
-         curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
-         ```
-    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
-    - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
-    - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
+  - [ ] Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel. [See the dedicated conda section](#publish-the-conda-packages-xyz-to-the-conda-forge-conda-channel)
+  - [ ] Publish the pip packages on pypi with **signed** binaries:
+      - run the manual action "pip packaging, choose the current tag as input for `branch`, `testpypi` as `python repository` and check the box for `Sign Windows binaries ...`
   - [ ] Set release as "latest"; unset its "pre-release" status
   - [ ] Update the [KNI tutorial](https://github.com/KhiopsML/KNI-tutorial) repository by running the workflow `update-kni-tutorial` from the tag you just created. 
   - [ ] Release the Linux packages on DCR (with the help of the gitlab repository `release_khiops_packages`) 
   - [ ] Release enabler: `khiops-python`,
   - [ ] Release enabler: `khiops-notebook`.
     - **At this point the update of the website is unblocked**
+
+#### Publish the Conda packages `x.y.z` to the `conda-forge` Conda channel:
+  - [ ] Create a _personal_ fork of the GitHub repository `https://github.com/conda-forge/khiops-binaries-feedstock`;
+  - [ ] Create new branch `update-version-to-x-y-z` on the `khiops-binaries-feedstock` personal fork
+  - [ ] Update the following fields in a new branch in the `khiops-binaries-feedstock/recipe/meta.yaml` file:
+    - `khiops_version`, to `x.y.z`
+    - `source: sha256`, to the result of running the `sha256` command on the sources tarball of the GitHub release associated to the `x.y.z`tag:
+         ```bash
+         curl -sL  https://github.com/KhiopsML/khiops/archive/refs/tags/x.y.z.tar.gz | openssl sha256 | awk '{print $NF}'
+         ```
+    - [ ] Update the `channel_targets: - conda-forge <label>`, to `<label>` set to `main` (for official releases) or `rc` (for pre-releases) in the `recipes/conda_build_config.yaml`
+    - [ ] Create new pull request on the newly-created Git branch in the `khiops-binaries-feedstock` repository
+    - [ ] Ask to re-render the repository according to the PR (follow the instructions on the PR).
 
 [khiops-releases]: https://github.com/KhiopsML/khiops/releases
 [manual-tests]: https://github.com/KhiopsML/khiops/wiki/Release-Process#manual-testing-procedure
