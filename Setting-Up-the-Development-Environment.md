@@ -1,7 +1,10 @@
 ## System Requirements
 - An IDE with support for C++ and CMake
-  - [Visual Studio 2022](https://visualstudio.microsoft.com/vs/)
+  - [Visual Studio 2026](https://visualstudio.microsoft.com/vs/)
     - Make sure you enable C/C++ development tools at installation
+      - 2022 version: OK
+      - 2026 version: Since version 2026, install only the **English** linguistic module  
+        to avoid numerous and noisy messages like `Remarque : inclusion du fichier : ...`
     - Install the extension 'Format document on Save'
   - [Visual Studio Code](https://code.visualstudio.com/)
     - Also install [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
