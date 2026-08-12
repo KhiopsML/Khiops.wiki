@@ -6,6 +6,12 @@
       - 2026 version: Since version 2026, install only the **English** linguistic module  
         to avoid numerous and noisy messages like `Remarque : inclusion du fichier : ...`
     - Install the extension 'Format document on Save'
+    - Disable Include Cleanup (since Visual Studio 17.8+) to avoid numerous and noisy warnings regarding include policy
+      - From the main menu of Visual Studio, choose Tools → Options...
+      - In the Options dialog, use the search box (top-left) and type: include cleanup
+      - Two related options will appear. Set both to "None":
+         - "Choose how to highlight #include statements that are unused"
+         - "Choose how to highlight missing #include statements that are transitively included"
   - [Visual Studio Code](https://code.visualstudio.com/)
     - Also install [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
     - In Windows: Also install [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022)
