@@ -20,8 +20,8 @@
 - A Java development kit (JDK)
   - [Eclipse Temurin (OpenJDK)](https://adoptium.net/temurin/releases/)
 - A MPI Development Kit:
-  - Windows: [MSMPI SDK](https://winstall.app/apps/Microsoft.msmpisdk)
-  - Linux and MacOs: [MPICH](https://www.mpich.org/)
+  - Windows: [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library-download.html)
+  - Linux and MacOs: [Open MPI](https://www.open-mpi.org)
 - A bison and flex Development Kit: optional
   - Necessary only if the src/Learning/KWData lex and yac files need to be recompiled for Khiops dictionary analysis
   - Windows
@@ -92,8 +92,32 @@ pre-commit run --all-files
 ```
 
 **Note for Anaconda + Windows:** You must add the `Scripts` directory of your Anaconda installation to the `PATH`. That way pre-commit will be available in any shell. With conda you can use `conda install -c conda-forge identify pre-commit`
+### 5) Install MPI
+#### On windows:
 
-### 5) Compile
+1. Download intel MPI at [intel OneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library-download.html)
+2. Set environment variable `I_MPI_ROOT=C:\Program Files (x86)\Intel\oneAPI\mpi\latest`
+3. Add `%I_MPI_ROOT%\bin` to the variable `path`:
+    ```cmd
+       set path=%path%;%I_MPI_ROOT%\bin
+    ```
+4. Uninstall MS-MPI or unset the MS-MPI variables: `MSMPI_BIN`, `MSMPI_INC`, `MSMPI_LIB32`, `MSMPI_LIB64`
+5. Remove the directory `build` from the project directory (e.g. `c:\dev\khiops\build`) 
+
+#### On macOs:
+```bash
+brew install openmpi
+```
+#### On Linux
+```bash
+sudo apt-get install openmpi-bin libopenmpi-dev
+```
+or
+```bash
+sudo dnf install openmpi openmpi-devel
+```
+
+### 6) Compile
 
 **Note:** To exploit the test suites of LearningTest from the IDE, the following environnement variables must be set: 
 - `KHIOPS_API_MODE`: set to `true` to apply API mode during development, with paths relative to the current working directory (otherwise, paths are relative to the data directory, in GUI mode),
