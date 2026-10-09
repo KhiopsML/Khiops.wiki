@@ -125,7 +125,7 @@ sudo dnf install openmpi openmpi-devel
 
 They are set in the kht_test script of the LearningTestTool.
 
-#### 5.1) In Visual Studio 2026
+#### 6.1) In Visual Studio 2026
 - Open Visual Studio and select **Open Local Folder** and select your local `khiops` folder
   - This may take a few minutes to finish, you can see the current status by selecting the `CMake` output in the output sub-window.
 - At the top bar you can select a debug or release preset (ex: _Windows MSVC Release_) and select the menu **Build -> Build All**.
@@ -136,12 +136,12 @@ To run the MODL or MODL_Coclustering executable from the IDE, you must have a `l
 
 **Note:** This parameter file exploits the "currentDir" key to set the current working directory and the "env" key to set the `KHIOPS_API_MODE` and `KhiopsFastExitMode` environnement variables.
 
-#### 5.2) In Visual Studio Code
+#### 6.2) In Visual Studio Code
 - Make sure you have installed the extension mentioned [above](#system-requirements).
 - Open VS Code go to the menu **File -> Open Folder** and select your local `khiops` folder
 - At the bottom bar you can select a debug or release preset (ex: _Windows MSVC Release_) and then click on the "⚙ Build" button nearby. 
 
-#### 5.3) From the command line
+#### 6.3) From the command line
 - Go to the `khiops` folder
 - For a given preset (ex: `windows-msvc-release`) execute
 ```bash
