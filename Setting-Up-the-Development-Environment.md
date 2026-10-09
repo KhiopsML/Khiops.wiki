@@ -95,7 +95,7 @@ pre-commit run --all-files
 ### 5) Install MPI
 #### On windows:
 
-1. Download intel MPI at [intel OneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library-download.html)
+1. Download intel MPI at [intel OneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library-download.html). Choose the "offline installer" and install it.
 2. Set environment variable `I_MPI_ROOT=C:\Program Files (x86)\Intel\oneAPI\mpi\latest`
 3. Add `%I_MPI_ROOT%\bin` to the variable `path`:
     ```cmd
