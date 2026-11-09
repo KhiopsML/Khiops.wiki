@@ -102,7 +102,7 @@ Note about packages version: when a change appears in the package itself (no cha
 ## Khiops Enablers
 Enablers should use the Khiops version as an anchor and add a suffix to build their own versions.
 
-- `khiops-python`: https://github.com/KhiopsML/khiops-python/blob/dev/CONTRIBUTING.md#versioning
+- `khiops-python`: https://github.com/KhiopsML/khiops-python/blob/main/CONTRIBUTING.md#versioning
 - `khiops-docker`: TBD
 - `khiops-visualization`: TBD (Execption to the rule)
 
